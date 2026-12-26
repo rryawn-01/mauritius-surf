@@ -169,10 +169,11 @@ const mins = p => live ? live.get(p.name) ?? null : p.drive ? p.drive[base] : nu
 const driveText = p => { const m = mins(p); return m == null ? '' : m < 3 ? 'Close by' : `${Math.round(m)} min drive`; };
 const dirs = p => `https://www.google.com/maps/dir/?api=1&destination=${p.at.join('%2C')}`;
 const quote = (words, who, url) => `<blockquote>${words.startsWith('“') ? words : `"${words}"`}<cite>${url ? `<a href="${url}">${who}</a>` : who}</cite></blockquote>`;
+const toilets = k => { const w = DATA.toilets[k]; return `<p class="wc"><b>Toilets:</b> ${w.places.map(([n, a, b]) => `<a href="${dirs({ at: [a, b] })}">${n}</a>`).join(', ')}. ${w.note}</p>`; };
 function spots() {
   const t = picked || nowHour();
   $('spots').innerHTML = mine().map(s => { const r = at(s.id, t)?.rating || { level: 'unknown', reasons: ['No forecast'] };
-    return `<article><h3>${s.name}</h3><p><span class="pill ${r.level}">${word(s, r.level)}</span> ${driveText(s)}</p><p>${esc(r.reasons[0])}.</p><p>${s.text} ${s.watch}</p>${(s.said || []).filter(q => !q[3] || (level >= q[3][0] && level <= q[3][1])).map(q => quote(q[0], q[1], q[2])).join('')}<p class="links"><a href="${dirs(s)}">Directions</a><a href="${s.src}">Source</a></p></article>`; }).join('');
+    return `<article><h3>${s.name}</h3><p><span class="pill ${r.level}">${word(s, r.level)}</span> ${driveText(s)}</p><p>${esc(r.reasons[0])}.</p><p>${s.text} ${s.watch}</p>${toilets(s.wc)}${(s.said || []).filter(q => !q[3] || (level >= q[3][0] && level <= q[3][1])).map(q => quote(q[0], q[1], q[2])).join('')}<p class="links"><a href="${dirs(s)}">Directions</a><a href="${s.src}">Source</a></p></article>`; }).join('');
 }
 const card = s => `<article><h3>${s.name}</h3><p>${s.tag}.${s.where || driveText(s) ? ' ' + (s.where ? [s.where, driveText(s).toLowerCase()].filter(Boolean).join(', ') : driveText(s)) + '.' : ''}</p><dl>${s.facts.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>${s.quote ? quote(...s.quote) : ''}<p class="links">${s.tel ? `<a href="tel:${s.tel.replace(/ /g, '')}">${s.tel}</a>` : ''}${s.wa ? `<a href="https://wa.me/${s.wa}">WhatsApp</a>` : ''}${s.at ? `<a href="${dirs(s)}">Directions</a>` : ''}${s.url ? `<a href="${s.url}">Website</a>` : ''}</p></article>`;
 function shops() {
@@ -190,7 +191,11 @@ if (window.L) {
   map = L.map('map', { scrollWheelZoom: false }).fitBounds([[-20.49, 57.30], [-19.99, 57.60]]);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
   const key = L.control({ position: 'topright' }); key.onAdd = () => { const d = L.DomUtil.create('div'); d.style.cssText = 'background:#fff;color:#062a2b;padding:6px 10px;border-radius:6px;font:14px/1.5 system-ui'; d.id = 'mapkey'; d.textContent = '✓ good · ! care · ~ small · × no · S shop'; return d; }; key.addTo(map);
-  layer = L.layerGroup().addTo(map); new ResizeObserver(() => map.invalidateSize()).observe($('map'));
+  layer = L.layerGroup().addTo(map);
+  // Toilets show only when zoomed in, so they do not cover the beaches.
+  const wc = L.layerGroup(Object.values(DATA.toilets).flatMap(w => w.places.map(([n, a, b]) => L.marker([a, b], { icon: L.divIcon({ className: 'pin wcpin', html: 'WC', iconSize: [30, 24] }), title: `Toilets, ${n}`, alt: `Toilets, ${n}` }).bindPopup(`<b>Toilets</b><br>${n}<br>${w.note}<br><a href="${dirs({ at: [a, b] })}">Directions</a>`))));
+  const showWc = () => map.getZoom() >= 12 ? wc.addTo(map) : wc.remove(); map.on('zoomend', showWc); showWc();
+ new ResizeObserver(() => map.invalidateSize()).observe($('map'));
 }
 const drawBase = () => { $('base').innerHTML = (live ? '<option value="me">My location</option>' : '') + Object.entries(DATA.bases).map(([k, b]) => `<option value="${k}">${b.name}</option>`).join(''); $('base').value = live ? 'me' : base; };
 $('checked').textContent = DATA.checked;
