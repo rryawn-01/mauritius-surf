@@ -24,48 +24,49 @@ const RULES = (() => {
     return Math.sqrt(trains.filter(t => finite(...t)).reduce((s, [H, T, D]) => s + (H * share(D, table) * periodFactor(T)) ** 2, 0));
   }
 
-  // Returns {level: good|caution|no|unknown, height, reasons[]}.
-  function rate(spot, h, L) {
-    const no = [], care = [], ok = [];
-    if (!h || !finite(h.wind, h.gust, h.windDir, h.code)) return { level: 'unknown', height: NaN, reasons: ['Forecast missing for this hour'] };
-    const flat = spot.kind === 'flat', height = flat ? NaN : surfHeight(h, spot.swell);
-    if (!flat && !finite(height)) return { level: 'unknown', height, reasons: ['Wave forecast missing for this hour'] };
-    if (h.cyclone) no.push('A tropical cyclone is within 800 km');
-    if (h.dark) no.push('It is dark');
-    else if (h.dim) care.push('Low light, close to sunrise or sunset');
-    if (h.code >= 95) no.push('Thunderstorm forecast');
-    if (h.gust > L.gust) no.push(`Gusts of ${Math.round(h.gust)} km/h`);
+  // level is an entry of DATA.levels, k is DATA.rules.
+  // Returns {level: good|caution|small|no|unknown, height, reasons[]}, most important reason first.
+  function rate(spot, h, level, k) {
+    const no = [], care = [], ok = []; let small = false;
+    if (!h || !finite(h.wind, h.gust, h.windDir, h.code)) return { level: 'unknown', height: NaN, reasons: ['No forecast for this hour'] };
+    const flat = spot.kind === 'flat', height = flat ? NaN : surfHeight(h, spot.swell), wind = `${Math.round(h.wind)} km/h wind`;
+    if (!flat && !finite(height)) return { level: 'unknown', height, reasons: ['No wave forecast for this hour'] };
+    if (h.cyclone) no.push('Cyclone within 800 km');
+    if (h.dark) no.push('Dark');
+    else if (h.dim && level.guided) care.push('Low light');
+    if (h.code >= 95) no.push('Thunderstorm');
+    if (h.gust > level.gust) no.push(`Gusts of ${Math.round(h.gust)} km/h`);
     if (flat) {
-      const out = inSector(h.windDir, spot.offshore);
-      if (h.wind > L.paddleMax) no.push(`Wind of ${Math.round(h.wind)} km/h is too strong for paddling practice`);
-      else if (out && h.wind > L.paddleOffshore) care.push('Wind blows away from the beach');
-      if (h.waveH > 2.5) care.push('Large sea outside the reef can cause lagoon currents');
-      if (!no.length && !care.length) ok.push('Light enough wind for paddling practice');
+      if (h.wind > k.paddleMax) no.push(wind);
+      else if (inSector(h.windDir, spot.offshore) && h.wind > k.paddleOffshore) care.push('Wind pushes you out to sea');
+      if (h.waveH > 2.5) care.push('Big sea outside, so expect current in the lagoon');
+      if (!no.length && !care.length) ok.push('Calm enough to practise');
     } else {
-      const m = height.toFixed(1);
-      if (height > L.max) no.push(`Surf of about ${m} m is too big for a first lesson`);
-      else if (height > L.good) care.push(`Surf of about ${m} m is on the big side`);
-      else if (height < L.flat) care.push(`Surf of about ${m} m may be too small to ride`);
-      else ok.push(`Surf of about ${m} m suits a first lesson`);
-      if (h.wind > L.wind) care.push(`Wind of ${Math.round(h.wind)} km/h`);
-      else if (inSector(h.windDir, spot.onshore) && h.wind > L.onshore) care.push('Onshore wind makes the waves messy');
-      else ok.push('Wind is light enough');
-      if (spot.tideMatters && h.tideFrac < 0.25) care.push('Low tide, so less water over the reef');
-      if (h.rain24 > L.rain24) care.push('Heavy rain in the past 24 hours, so avoid the river mouth');
-      if (spot.kind === 'boat') {
-        if (h.wind > 20) no.push('This spot needs a day without wind');
-        care.push('Only with an instructor and a boat');
-      }
+      const m = height.toFixed(1) + ' m', guided = spot.kind === 'boat' && level.guided;
+      if (height > level.max) no.push(`${m}, too big for you`);
+      else if (height > level.good) care.push(`${m}, at your limit`);
+      else if (height < level.min) small = true;
+      else ok.push(`${m}, a good size for you`);
+      if (spot.size && height > spot.size[1]) care.push(`Over the ${spot.size[1]} m the local school suggests here`);
+      if (spot.size && height < spot.size[0]) small = true;
+      if (spot.kind === 'boat' && h.wind > k.boatWind) (level.guided ? no : care).push(`${wind}, and this spot needs a calm day`);
+      else if (h.wind > level.wind) care.push(wind);
+      else if (inSector(h.windDir, spot.onshore) && h.wind > k.onshore) care.push('Onshore wind, so messy waves');
+      else ok.push(h.wind < 12 ? 'Light wind' : wind);
+      if (spot.lowTide && !(h.tideFrac >= 0.25)) (spot.lowTide === 'no' ? no : care).push('Low tide, so shallow over the reef');
+      if (h.rain24 > k.rain24) care.push('Heavy rain in the past day');
+      if (guided) care.push('Go with an instructor, by boat');
+      if (small) return { level: no.length ? 'no' : 'small', height, reasons: [...no, `${m}, you want ${Math.max(level.min, spot.size ? spot.size[0] : 0)} m or more`, ...care] };
     }
     return { level: no.length ? 'no' : care.length ? 'caution' : 'good', height, reasons: [...no, ...care, ...ok] };
   }
 
-  // Runs of at least two "good" hours that fit within lesson hours, 9h-17h.
-  function windows(hours, from) {
+  // Runs of at least two "good" hours between the two given hours of a day.
+  function windows(hours, from, [first, last]) {
     const out = []; let run = null;
     for (const h of hours) {
       const hr = +h.time.slice(11, 13), day = h.time.slice(0, 10);
-      const fits = h.time >= from && hr >= 9 && hr < 17 && h.rating.level === 'good';
+      const fits = h.time >= from && hr >= first && hr < last && h.rating.level === 'good';
       if (fits && run && run.day === day && run.end === hr) run.end = hr + 1;
       else { if (run) out.push(run); run = fits ? { day, start: hr, end: hr + 1 } : null; }
     }

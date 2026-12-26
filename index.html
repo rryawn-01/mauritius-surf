@@ -2,16 +2,17 @@
 <html lang="en-GB"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mauritius surf check</title>
-<meta name="description" content="Live surf, wind, tide and weather for first-time surfers in Mauritius, with beginner spots and equipment rental.">
+<meta name="description" content="Live surf, wind, tide and weather in Mauritius, rated for five surf levels, with spots and equipment rental.">
 <meta name="theme-color" content="#12b5b0"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.png">
-<link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="style.css"></head>
+<link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="style.css?v=2"></head>
 <body>
 <div id="alert" role="alert" hidden></div>
 <header>
-  <section id="hero" aria-live="polite">
+  <section id="hero">
     <p class="top"><b>Mauritius surf check</b><span id="stamp">Loading live forecast…</span></p>
+    <fieldset id="level"><legend>Your level</legend><div id="levels"></div><p id="levelname"></p></fieldset>
     <h1 id="verdict">Checking the sea…</h1>
-    <p id="lead"></p>
+    <p id="lead" aria-live="polite"></p>
     <dl id="now"></dl>
     <p class="small" id="nowfor"></p>
     <div class="row"><button id="refresh" type="button">Refresh</button><button id="backnow" type="button" hidden>Back to now</button></div>
@@ -20,37 +21,34 @@
 </header>
 <main>
   <section>
-    <h2>When to go this week</h2>
+    <h2>This week</h2>
     <div class="row"><label for="spot">Spot</label><select id="spot"></select></div>
-    <p>Numbers are the estimated surf height in metres. Choose an hour to see its conditions.</p>
-    <p class="legend"><span><i class="good"></i>Good for a first lesson</span><span><i class="caution"></i>Take care, read why</span><span><i class="no"></i>Do not go</span></p>
+    <p id="limits"></p>
+    <p class="legend"><span><i class="good"></i>Good</span><span><i class="caution"></i>Take care</span><span><i class="small-surf"></i>Too small</span><span><i class="no"></i>Stay out</span></p>
     <table id="week"><caption class="sr">Rating by day and hour, Mauritius time</caption><thead></thead><tbody></tbody></table>
     <div id="detail"><div><h3 id="dtitle"></h3><ul id="reasons"></ul></div><div><h3 id="ttitle">Tide</h3><svg id="tide" role="img" aria-labelledby="ttitle tidesum"></svg><p id="tidesum" class="small"></p></div></div>
   </section>
   <section>
-    <h2>Spots for a first lesson</h2>
+    <h2>Spots for you</h2>
     <div class="row"><label for="base">Driving from</label><select id="base"></select><button id="locate" type="button">Use my location</button><span id="locmsg" class="small" role="status"></span></div>
-    <p>No surf school turned up in the north or in Flic en Flac, so a first lesson means a drive to Tamarin.</p>
     <div id="spots"></div>
-    <h3>Leave these for later</h3><ul id="avoid"></ul>
+    <p id="avoid"></p>
   </section>
   <section id="gear">
-    <h2>Surf shops and rental</h2>
+    <h2>Shops and rental</h2>
     <p id="wetsuit"></p>
     <div id="shops"></div>
-    <p class="small">Details come from each business website, read on <span id="checked"></span>. Call before you drive, above all on public holidays.</p>
+    <p class="small">Prices from each website, <span id="checked"></span>.</p>
   </section>
   <section>
-    <h2>Before you get in</h2>
-    <ul class="tips"><li>Take a lesson first and tell the instructor it is your first time.</li><li>Look at the beach yourself. If the waves look too big, do not go in.</li><li>If a current takes you, hold on to the board, signal for help, and do not paddle against it.</li><li>Wear reef shoes. Sea urchins and coral cuts are the common injuries.</li><li>Check the official warnings from <a href="https://metservice.intnet.mu/">Mauritius Meteorological Services</a>. Cyclone season runs from November to April.</li></ul>
-    <p class="sos"><b>114</b> Ambulance <b>999</b> Police <b>115</b> Fire</p>
-    <details><summary>How the rating works, and its limits</summary>
-      <p>Offshore waves come from a computer model with cells of about 8 km. The app estimates the surf at the beach from the height, period, and direction of each swell, and how open the spot is to that direction. This formula has not been calibrated against measured waves at Tamarin, so treat the height as a guide.</p>
-      <p id="limits"></p>
-      <p>Tide is modelled sea level and must not be used for navigation. Driving times are without traffic.</p>
-      <p>Live data: <a href="https://open-meteo.com/">Open-Meteo</a> weather and marine forecasts (CC BY 4.0), <a href="https://www.gdacs.org/">GDACS</a> cyclone alerts, and <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> maps. Driving times: <a href="https://project-osrm.org/">OSRM</a>. Emergency numbers: <a href="https://www.gov.uk/foreign-travel-advice/mauritius/getting-help">UK travel advice</a>.</p>
+    <h2>Emergency</h2>
+    <p class="sos"><span><b>114</b>Ambulance</span><span><b>999</b>Police</span><span><b>115</b>Fire</span></p>
+    <p><a href="https://metservice.intnet.mu/">Official weather and cyclone warnings</a></p>
+    <details><summary>About the forecast</summary>
+      <p>Surf height is an estimate from offshore swell, its direction, and its period. It has not been checked against measured waves, so look at the sea before you paddle out. Tide is modelled and not for navigation. Driving times are without traffic.</p>
+      <p>Data: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0), <a href="https://www.gdacs.org/">GDACS</a>, <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, <a href="https://project-osrm.org/">OSRM</a>, and <a href="https://www.gov.uk/foreign-travel-advice/mauritius/getting-help">UK travel advice</a> for emergency numbers.</p>
     </details>
   </section>
 </main>
-<script src="vendor/leaflet.js"></script><script src="data.js"></script><script src="rules.js"></script><script src="app.js"></script>
+<script src="vendor/leaflet.js"></script><script src="data.js?v=2"></script><script src="rules.js?v=2"></script><script src="app.js?v=2"></script>
 </body></html>

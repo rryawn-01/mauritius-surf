@@ -1,5 +1,5 @@
 {
-const $ = id => document.getElementById(id), L_ = DATA.limits, KEY = 'mu-surf-v1';
+const $ = id => document.getElementById(id), KEY = 'mu-surf-v1';
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
 const nowMu = (ms = Date.now()) => new Date(ms + 4 * 36e5).toISOString().slice(0, 16); // Mauritius is UTC+4 all year
@@ -8,9 +8,11 @@ const dayName = d => ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][new Date(
 const dayText = d => { const t = nowMu().slice(0, 10); return d === t ? 'today' : `${dayName(d)} ${d.slice(8, 10)}.${d.slice(5, 7)}`; };
 const clock = t => `${+t.slice(11, 13)}h${t.slice(14, 16)}`;
 const WMO = c => c === 0 ? 'Clear' : c <= 2 ? 'Partly cloudy' : c === 3 ? 'Cloudy' : c <= 48 ? 'Fog' : c <= 57 ? 'Drizzle' : c <= 67 ? 'Rain' : c <= 77 ? 'Snow' : c <= 82 ? 'Showers' : c <= 86 ? 'Snow showers' : 'Thunderstorm';
-const LABEL = { good: 'Good for a first lesson', caution: 'Take care', no: 'Do not go', unknown: 'No forecast' };
-const word = (spot, level) => spot.kind === 'flat' && level === 'good' ? 'Good for paddling practice' : LABEL[level];
-let hours = {}, days = [], picked = null, spotId = 'tamarin', base = store.get('mu-base') || 'flic', live = null, cyclone = null, fetchedAt = 0, stale = false;
+const LABEL = { good: 'Good', caution: 'Take care', small: 'Too small', no: 'Stay out', unknown: 'No forecast' };
+const word = (spot, r) => spot.kind === 'flat' && r === 'good' ? 'Good for practice' : LABEL[r];
+let level = +store.get('mu-level') || 1; if (!DATA.levels[level]) level = 1;
+const lv = () => DATA.levels[level], mine = () => DATA.spots.filter(s => level >= s.levels[0] && level <= s.levels[1]);
+let hours = {}, days = [], picked = null, spotId = 'tamarin', base = store.get('mu-base') || 'flic', live = null, cyclone = null, fetchedAt = 0, first = true, stale = false;
 if (!DATA.bases[base]) base = 'flic';
 
 async function get(url, tries = 3) {
@@ -33,7 +35,7 @@ async function load() {
   } else {
     const old = store.get(KEY);
     if (old && Date.now() - old.at < 24 * 36e5) use(old, true);
-    else { $('verdict').textContent = 'The live forecast did not load'; $('lead').textContent = 'Check your connection and press Refresh. Do not go in without checking conditions with the surf school.'; $('stamp').textContent = 'No data'; showAlert(); }
+    else { $('verdict').textContent = 'The live forecast did not load'; $('lead').textContent = 'Check your connection, then press Refresh.'; $('stamp').textContent = 'No data'; showAlert(); }
   }
   $('refresh').disabled = false;
 }
@@ -55,35 +57,38 @@ function use(pack, old) {
         waveH: g('wave_height'), swellH: g('swell_wave_height'), swellT: g('swell_wave_period'), swellD: g('swell_wave_direction'), swell2H: g('secondary_swell_wave_height'), swell2T: g('secondary_swell_wave_period'), swell2D: g('secondary_swell_wave_direction'),
         windH: g('wind_wave_height'), windT: g('wind_wave_period'), windD: g('wind_wave_direction'), water: g('sea_surface_temperature'), tide: sl, tideNext: j === undefined ? NaN : n(m.sea_level_height_msl[j + 1]), tideFrac: (sl - r[0]) / (r[1] - r[0]),
         dark: t < mins(up) || t > mins(down), dim: t < mins(up) + 60 || t > mins(down) - 60, cyclone: cyclone?.km < 800 };
-      h.rating = RULES.rate(s, h, L_); return h;
+      return h;
     });
   });
+  rateAll();
   const today = nowMu().slice(0, 10);
   days = [...new Set(hours.tamarin.map(h => h.time.slice(0, 10)))].filter(d => d >= today);
   if (picked && picked < nowHour()) picked = null;
-  render();
+  if (first) { first = false; setLevel(level); } else render();
 }
+const rateAll = () => { for (const s of DATA.spots) for (const h of hours[s.id] || []) h.rating = RULES.rate(s, h, lv(), DATA.rules); };
+// Good windows across all surf spots for this level, soonest day first. On the same day, levels 4 and 5 see the harder spots first.
+const windows = () => mine().filter(s => s.kind !== 'flat').flatMap(s => RULES.windows(hours[s.id] || [], nowHour(), lv().hours).map(w => ({ ...w, spot: s }))).sort((a, b) => a.day.localeCompare(b.day) || (level > 3 ? b.spot.levels[0] - a.spot.levels[0] : 0) || a.start - b.start);
 const at = (id, t) => hours[id]?.find(h => h.time === t);
 const num = (v, d = 0) => Number.isFinite(v) ? v.toFixed(d) : 'n/a';
 function showAlert() {
   const msg = [];
-  if (stale) msg.push(`The live forecast did not load. You are seeing the forecast saved at ${clock(nowMu(fetchedAt))} on ${nowMu(fetchedAt).slice(8, 10)}.${nowMu(fetchedAt).slice(5, 7)}.`);
-  if (cyclone?.km < 1500) msg.push(`${cyclone.name} is about ${Math.round(cyclone.km)} km away. Check Mauritius Meteorological Services before you go.`);
-  if (cyclone?.failed) msg.push('The cyclone alert feed did not load. Check Mauritius Meteorological Services before you go.');
+  if (stale) msg.push(`No live forecast. This one was saved at ${clock(nowMu(fetchedAt))} on ${nowMu(fetchedAt).slice(8, 10)}.${nowMu(fetchedAt).slice(5, 7)}.`);
+  if (cyclone?.km < 1500) msg.push(`${cyclone.name} is about ${Math.round(cyclone.km)} km away. Check the official warnings.`);
+  if (cyclone?.failed) msg.push('Cyclone alerts did not load. Check the official warnings.');
   $('alert').textContent = msg.join(' '); $('alert').hidden = !msg.length;
 }
 function render() {
-  const t = picked || nowHour(), spot = DATA.spots.find(s => s.id === spotId), h = at(spotId, t), tam = at('tamarin', nowHour());
+  const t = picked || nowHour(), spot = DATA.spots.find(s => s.id === spotId), h = at(spotId, t);
   showAlert(); $('backnow').hidden = !picked;
   $('stamp').textContent = `Updated ${clock(nowMu(fetchedAt))}, Mauritius time`;
-  const wins = RULES.windows(hours.tamarin, nowHour()), w = wins[0], today = nowMu().slice(0, 10), hr = +nowMu().slice(11, 13);
-  if (w && w.day === today && w.start <= hr) { $('verdict').textContent = `Tamarin Bay suits a first lesson now, until ${w.end}h`; }
-  else if (w) $('verdict').textContent = `Next good time: Tamarin Bay, ${dayText(w.day)}, ${w.start}h-${w.end}h`;
-  else $('verdict').textContent = 'No good first-lesson time at Tamarin Bay in the next 7 days';
-  const later = wins.filter(x => x !== w && x.day !== w?.day).slice(0, 2).map(x => `${dayText(x.day)}, ${x.start}h-${x.end}h`);
-  $('lead').textContent = `Right now: ${tam ? LABEL[tam.rating.level].toLowerCase() + '. ' + tam.rating.reasons[0] : 'no forecast'}.` + (later.length ? ` After that: ${later.join(' and ')}.` : '') + ' Call the surf school to confirm.';
+  const wins = windows(), w = wins[0], today = nowMu().slice(0, 10), hr = +nowMu().slice(11, 13), here = w?.spot || spot, cur = at(here.id, nowHour())?.rating;
+  const span = x => `${x.start}h-${x.end}h`;
+  $('verdict').textContent = !w ? `Nothing good at level ${level} this week` : w.day === today && w.start <= hr ? `${w.spot.name}, now until ${w.end}h` : `${w.spot.name}, ${dayText(w.day)} ${span(w)}`;
+  const next = w && wins.find(x => x.day !== w.day);
+  $('lead').textContent = (cur ? `${here.name.split(',')[0]} now: ${LABEL[cur.level].toLowerCase()}. ${cur.reasons[0]}.` : '') + (next ? ` Next: ${next.spot === here ? '' : next.spot.name.split(',')[0] + ', '}${dayText(next.day)} ${span(next)}.` : '');
   if (h) {
-    const surf = spot.kind === 'flat' ? ['Surf', 'Flat', 'inside the lagoon'] : ['Surf at beach', `${num(h.rating.height, 1)} m`, 'estimate'];
+    const surf = spot.kind === 'flat' ? ['Surf', 'Flat', 'lagoon'] : ['Surf at beach', `${num(h.rating.height, 1)} m`, 'estimate'];
     $('now').innerHTML = [surf, ['Swell offshore', `${num(h.swellH, 1)} m`, `${num(h.swellT)} s from ${RULES.compass(h.swellD)}`], ['Wind', `${num(h.wind)} km/h`, `from ${RULES.compass(h.windDir)}, gusts ${num(h.gust)}`],
       ['Tide', h.tideNext > h.tide ? 'Rising' : 'Falling', `${num(h.tide, 1)} m sea level`], ['Weather', `${num(h.temp)}°C`, `${WMO(h.code)}, rain ${num(h.rainP)}%`], ['Water', `${num(h.water)}°C`, `UV index ${num(h.uv)}`]]
       .map(([a, b, c]) => `<div><dt>${a}</dt><dd><b>${b}</b>${c}</dd></div>`).join('');
@@ -93,20 +98,20 @@ function render() {
   }
   week(spot, t); tide(t); spots(); shops(); pins();
   const water = at('tamarin', nowHour())?.water;
-  $('wetsuit').textContent = !Number.isFinite(water) ? 'Water temperature is not available.' : water >= 26 ? `The water is ${num(water)}°C, so you do not need a wetsuit for warmth. A rash vest protects you from sun and board rash. The Tamarin school includes a thin wetsuit in its lessons for sun protection.` : water >= 23 ? `The water is ${num(water)}°C. A short wetsuit is comfortable for a long session.` : `The water is ${num(water)}°C. Rent a wetsuit.`;
+  $('wetsuit').textContent = !Number.isFinite(water) ? '' : `Water is ${num(water)}°C. ` + (water >= 26 ? 'A rash vest is enough, no wetsuit needed.' : water >= 23 ? 'A short wetsuit is comfortable.' : 'Rent a wetsuit.');
 }
 function week(spot, t) {
   const hs = [...Array(11)].map((_, i) => i + 7), pad = n => String(n).padStart(2, '0'), focus = document.activeElement?.dataset?.t;
   $('week').tHead.innerHTML = `<tr><th scope="col">Hour</th>${hs.map(h => `<th scope="col">${h}</th>`).join('')}</tr>`;
   $('week').tBodies[0].innerHTML = days.map(d => `<tr><th scope="row">${dayName(d)} ${innerWidth > 500 ? d.slice(8, 10) + '.' + d.slice(5, 7) : d.slice(8, 10)}</th>${hs.map(n => {
-    const time = `${d}T${pad(n)}:00`, h = at(spot.id, time), r = h?.rating || { level: 'unknown' }, past = time < nowHour(), v = Number.isFinite(r.height) ? r.height.toFixed(1) : { good: 'ok', caution: '!', no: '×' }[r.level] || '?';
+    const time = `${d}T${pad(n)}:00`, h = at(spot.id, time), r = h?.rating || { level: 'unknown' }, past = time < nowHour(), v = Number.isFinite(r.height) ? r.height.toFixed(1) : { good: '✓', caution: '!', no: '×' }[r.level] || '?';
     return `<td><button type="button" data-t="${time}" class="${r.level}${past ? ' past' : ''}" ${past ? 'disabled' : ''} aria-pressed="${time === t}" aria-label="${dayText(d)} ${n}h, ${word(spot, r.level)}${Number.isFinite(r.height) ? ', ' + r.height.toFixed(1) + ' metres' : ''}" title="${esc(word(spot, r.level))}${r.reasons ? ': ' + esc(r.reasons[0]) : ''}">${v}</button></td>`;
   }).join('')}</tr>`).join('');
   if (focus) document.querySelector(`[data-t="${focus}"]`)?.focus();
 }
 function tide(t) {
   const d = t.slice(0, 10), hs = (hours[spotId] || []).filter(h => h.time.startsWith(d) && Number.isFinite(h.tide)), svg = $('tide'), W = svg.clientWidth || 400, H = 150;
-  if (hs.length < 3) { svg.innerHTML = ''; $('tidesum').textContent = 'No tide forecast for this day.'; return; }
+  if (hs.length < 3) { svg.innerHTML = ''; $('tidesum').textContent = 'No tide forecast.'; return; }
   const lo = Math.min(...hs.map(h => h.tide)), hi = Math.max(...hs.map(h => h.tide)), x = i => 14 + i * (W - 28) / (hs.length - 1), y = v => 112 - (v - lo) / (hi - lo || 1) * 80;
   const turn = hs.map((h, i) => { const p = hs[i - 1]?.tide, n = hs[i + 1]?.tide; return i && i < hs.length - 1 && (h.tide > p && h.tide >= n ? 'High' : h.tide < p && h.tide <= n ? 'Low' : ''); });
   const sel = hs.findIndex(h => h.time === t);
@@ -119,35 +124,44 @@ function tide(t) {
   $('tidesum').textContent = turn.map((k, i) => k ? `${k} at about ${i}h (${num(hs[i].tide, 1)} m)` : '').filter(Boolean).join(', ') + '.';
 }
 const mins = p => live ? live.get(p.name) ?? null : p.drive ? p.drive[base] : null;
-const driveText = p => { const m = mins(p); return m == null ? '' : m < 3 ? 'Next to your start point' : `${Math.round(m)} min drive`; };
+const driveText = p => { const m = mins(p); return m == null ? '' : m < 3 ? 'You are there' : `${Math.round(m)} min drive`; };
 const dirs = p => `https://www.google.com/maps/dir/?api=1&destination=${p.at.join('%2C')}`;
 function spots() {
   const t = picked || nowHour();
-  $('spots').innerHTML = DATA.spots.map(s => { const r = at(s.id, t)?.rating || { level: 'unknown', reasons: ['No forecast'] };
-    return `<article><h3>${s.name}</h3><p><span class="pill ${r.level}">${word(s, r.level)}</span> ${driveText(s)}</p><p>${esc(r.reasons[0])}, ${dayText(t.slice(0, 10))} at ${+t.slice(11, 13)}h.</p><p>${s.text}</p><p><b>Watch for:</b> ${s.watch}</p><p class="links"><a href="${dirs(s)}">Directions</a><a href="${s.src}">Source</a></p></article>`; }).join('');
+  $('spots').innerHTML = mine().map(s => { const r = at(s.id, t)?.rating || { level: 'unknown', reasons: ['No forecast'] };
+    return `<article><h3>${s.name}</h3><p><span class="pill ${r.level}">${word(s, r.level)}</span> ${driveText(s)}</p><p>${esc(r.reasons[0])}.</p><p>${s.text} ${s.watch}</p><p class="links"><a href="${dirs(s)}">Directions</a><a href="${s.src}">Source</a></p></article>`; }).join('');
 }
 function shops() {
-  $('shops').innerHTML = DATA.shops.map(s => `<article><h3>${s.name}</h3><p>${s.tag}. ${s.where}${driveText(s) ? ', ' + driveText(s).toLowerCase() : ''}.</p><dl>${s.facts.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl><p class="links">${s.tel ? `<a href="tel:${s.tel.replace(/ /g, '')}">${s.tel}</a>` : ''}${s.wa ? `<a href="https://wa.me/${s.wa}">WhatsApp</a>` : ''}${s.at ? `<a href="${dirs(s)}">Directions</a>` : ''}<a href="${s.url}">Website</a></p></article>`).join('');
+  $('shops').innerHTML = DATA.shops.map(s => `<article><h3>${s.name}</h3><p>${s.tag}. ${s.where}${driveText(s) ? ', ' + driveText(s) : ''}.</p><dl>${s.facts.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>${s.quote ? `<blockquote>"${s.quote[0]}"<cite>${s.quote[1]}</cite></blockquote>` : ''}<p class="links">${s.tel ? `<a href="tel:${s.tel.replace(/ /g, '')}">${s.tel}</a>` : ''}${s.wa ? `<a href="https://wa.me/${s.wa}">WhatsApp</a>` : ''}${s.at ? `<a href="${dirs(s)}">Directions</a>` : ''}<a href="${s.url}">Website</a></p></article>`).join('');
 }
 let map, layer;
 function pins() {
   if (!map) return; layer.clearLayers();
-  const add = (p, cls, sign, html) => L.marker(p.at, { icon: L.divIcon({ className: `pin ${cls}`, html: sign, iconSize: [30, 30], iconAnchor: { shop: [-3, 15], avoid: [33, 0] }[cls] || [15, 15] }), title: p.name, alt: p.name, zIndexOffset: cls === 'shop' ? 0 : 500 }).bindPopup(html).addTo(layer);
-  DATA.spots.forEach(s => { const r = at(s.id, picked || nowHour())?.rating || { level: 'unknown', reasons: [''] }; add(s, r.level, { good: '✓', caution: '!', no: '×', unknown: '?' }[r.level], `<b>${s.name}</b><br>${word(s, r.level)}<br>${esc(r.reasons[0])}<br><a href="${dirs(s)}">Directions</a>`); });
+  const add = (p, cls, sign, html) => L.marker(p.at, { icon: L.divIcon({ className: `pin ${cls}`, html: sign, iconSize: [30, 30], iconAnchor: ({ shop: [-3, 15] })[cls] || [15, 15] }), title: p.name, alt: p.name, zIndexOffset: cls === 'shop' ? 0 : 500 }).bindPopup(html).addTo(layer);
+  mine().filter(s => s.pin !== false).forEach(s => { const r = at(s.id, picked || nowHour())?.rating || { level: 'unknown', reasons: [''] }; add(s, r.level, { good: '✓', caution: '!', small: '~', no: '×', unknown: '?' }[r.level], `<b>${s.name}</b><br>${word(s, r.level)}<br>${esc(r.reasons[0])}<br><a href="${dirs(s)}">Directions</a>`); });
   DATA.shops.filter(s => s.at).forEach(s => add(s, 'shop', 'S', `<b>${s.name}</b><br>${s.tag}<br>${s.tel || ''}<br><a href="${dirs(s)}">Directions</a>`));
-  DATA.avoid.filter(s => s.at).forEach(s => add(s, 'avoid', '×', `<b>${s.name}</b><br>${s.why}`));
 }
 if (window.L) {
   map = L.map('map', { scrollWheelZoom: false }).fitBounds([[-20.49, 57.30], [-19.99, 57.60]]);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
-  const key = L.control({ position: 'topright' }); key.onAdd = () => { const d = L.DomUtil.create('div'); d.style.cssText = 'background:#fff;color:#062a2b;padding:6px 10px;border-radius:6px;font:14px/1.5 system-ui'; d.textContent = '✓ ! × spots · S shops'; return d; }; key.addTo(map);
+  const key = L.control({ position: 'topright' }); key.onAdd = () => { const d = L.DomUtil.create('div'); d.style.cssText = 'background:#fff;color:#062a2b;padding:6px 10px;border-radius:6px;font:14px/1.5 system-ui'; d.textContent = '✓ good · ! care · ~ small · × no · S shop'; return d; }; key.addTo(map);
   layer = L.layerGroup().addTo(map); new ResizeObserver(() => map.invalidateSize()).observe($('map'));
 }
 const drawBase = () => { $('base').innerHTML = (live ? '<option value="me">My location</option>' : '') + Object.entries(DATA.bases).map(([k, b]) => `<option value="${k}">${b.name}</option>`).join(''); $('base').value = live ? 'me' : base; };
-$('spot').innerHTML = DATA.spots.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
-$('avoid').innerHTML = DATA.avoid.map(a => `<li><b>${a.name}.</b> ${a.why}</li>`).join('');
 $('checked').textContent = DATA.checked;
-$('limits').textContent = `Good means surf of ${L_.flat} to ${L_.good} m with wind up to ${L_.wind} km/h, no storm, daylight, and enough tide. Above ${L_.max} m, in a thunderstorm, or in gusts over ${L_.gust} km/h, the rating is "do not go".`;
+$('levels').innerHTML = Object.entries(DATA.levels).map(([k, l]) => `<label title="${l.name}"><input type="radio" name="level" value="${k}" aria-label="${k}, ${l.name}"><span>${k}</span></label>`).join('');
+function setLevel(n) {
+  level = n; store.set('mu-level', n); document.querySelector(`#levels [value="${n}"]`).checked = true;
+  const l = lv(), hard = DATA.spots.filter(s => s.levels[0] > level);
+  $('levelname').innerHTML = `<b>${l.name}.</b> ${l.about}`;
+  $('limits').textContent = `Surf height in metres. Good for you: ${l.min.toFixed(1)}-${l.good.toFixed(1)} m, wind up to ${l.wind} km/h.`;
+  $('avoid').textContent = hard.length ? `Not at your level: ${hard.map(s => s.name.split(',')[0]).join(', ')}.` : ''; $('avoid').hidden = !hard.length;
+  rateAll(); spotId = (days.length && windows()[0]?.spot.id) || mine()[0].id;
+  $('spot').innerHTML = mine().map(s => `<option value="${s.id}">${s.name}</option>`).join(''); $('spot').value = spotId;
+  if (days.length) render(); else { spots(); pins(); }
+}
+$('levels').onchange = e => setLevel(+e.target.value);
+setLevel(level);
 drawBase(); shops(); spots(); pins();
 $('spot').onchange = e => { spotId = e.target.value; if (days.length) render(); };
 $('base').onchange = e => { if (e.target.value === 'me') return; base = e.target.value; live = null; store.set('mu-base', base); drawBase(); shops(); spots(); };

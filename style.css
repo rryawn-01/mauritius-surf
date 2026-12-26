@@ -36,3 +36,9 @@ summary{min-height:44px;cursor:pointer;font-weight:600}
 @media(max-width:860px){header{grid-template-columns:minmax(0,1fr)}#map{min-height:360px}#detail{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:500px){#week{border-spacing:1px}#week tr>:first-child{width:44px;font-size:13px}#week th{font-size:13px}#week button{font-size:13px;border-radius:3px}#now dd b{font-size:22px}main>section{padding-block:36px}}
 #spots{grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
+#level{border:0;padding:0;margin:0}#level legend{padding:0 0 6px;font-weight:600}#levels{display:grid;grid-template-columns:repeat(5,minmax(0,64px));gap:6px;margin-bottom:8px}
+#levels input{position:absolute;opacity:0}#levels span{display:grid;place-items:center;height:44px;border:1.5px solid currentColor;border-radius:8px;font-weight:700;cursor:pointer}#levels input:checked+span{background:var(--seaink);color:var(--sea)}#levels input:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
+.small-surf,.pill.small{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--soft)}#week .small{background:transparent;color:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}#week .no{text-decoration:line-through}
+#week .small[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}.pin.small{background:#fff;color:#062a2b}
+blockquote{margin:12px 0;font-style:italic}cite{display:block;font-size:14px;font-style:normal;color:var(--soft)}
+.sos{display:flex;flex-wrap:wrap;gap:4px 28px}.sos b,.sos b:first-child{margin:0 8px 0 0}

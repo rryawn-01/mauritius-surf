@@ -1,10 +1,10 @@
 # Mauritius surf check
 
-A web page that shows whether surf conditions in Mauritius suit a first lesson. It has a map, a weather and surf panel, a 7-day hourly rating, beginner spots, and surf shops.
+Surf conditions in Mauritius, rated for five levels from absolute beginner to seasoned expert. Map, weather and surf panel, 7-day hourly table, spots, and shops.
 
 The page loads live data in the browser on opening and every 15 minutes. It needs no server, build step, or API key.
 
-- `data.js`: spots, shops, prices, driving times, and rating limits. Edit this file to make changes.
+- `data.js`: spots, shops, prices, driving times, and the limits for each level. Edit this file to make changes.
 - `rules.js`: the rating rules.
 - `app.js`: data loading and display.
 - `tests/`: run with `node --test tests/*.test.js`.
