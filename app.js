@@ -86,7 +86,7 @@ function use(pack, old) {
 const rateAll = () => { for (const s of DATA.spots) for (const h of hours[s.id] || []) { h.cyclone = near(800); h.rating = RULES.official(s, h, RULES.rate(s, h, lv(), DATA.rules), level, DATA.bulletin); } for (const b of DATA.beaches) hours[b.id] = (hours[b.like] || []).map(h => ({ ...h, rating: RULES.beach(b, h, DATA.bulletin) })); };
 const near = km => cyclone?.km != null && cyclone.km < km;
 // Good windows across all surf spots for this level, soonest day first. On the same day, levels 4 and 5 see the harder spots first.
-const windows = () => mine().filter(s => s.kind !== 'flat').flatMap(s => RULES.windows(hours[s.id] || [], nowHour(), lv().hours).map(w => ({ ...w, spot: s }))).sort((a, b) => a.day.localeCompare(b.day) || (!beachy() && level > 3 ? b.spot.levels[0] - a.spot.levels[0] : 0) || a.start - b.start);
+const windows = () => mine().filter(s => s.kind !== 'flat').flatMap(s => RULES.windows(hours[s.id] || [], nowHour(), lv().hours).map(w => ({ ...w, spot: s }))).sort((a, b) => a.day.localeCompare(b.day) || (!beachy() && level > 3 ? b.spot.levels[0] - a.spot.levels[0] : 0) || a.start - b.start || (beachy() ? (mins(a.spot) ?? 999) - (mins(b.spot) ?? 999) : 0));
 const at = (id, t) => hours[id]?.find(h => h.time === t);
 const num = (v, d = 0) => Number.isFinite(v) ? v.toFixed(d) : 'n/a';
 function showAlert() {
@@ -214,7 +214,7 @@ $('levels').onchange = e => setLevel(+e.target.value);
 setLevel(level);
 drawBase(); shops(); spots(); pins();
 $('spot').onchange = e => { spotId = e.target.value; if (days.length) render(); };
-$('base').onchange = e => { if (e.target.value === 'me') return; base = e.target.value; live = null; store.set('mu-base', base); drawBase(); shops(); spots(); };
+$('base').onchange = e => { if (e.target.value === 'me') return; base = e.target.value; live = null; store.set('mu-base', base); drawBase(); shops(); spots(); if (days.length) render(); };
 $('week').onclick = e => { const t = e.target.dataset?.t; if (t) { picked = t === nowHour() ? null : t; render(); } };
 $('backnow').onclick = () => { picked = null; render(); };
 $('refresh').onclick = load;
@@ -239,7 +239,7 @@ $('locate').onclick = () => {
     try {
       // Position is rounded to about 1 km before it is sent to the routing service.
       const j = await get(`https://router.project-osrm.org/table/v1/driving/${[me.map(v => +v.toFixed(2)), ...pts.map(x => x.at)].map(([a, b]) => b + ',' + a).join(';')}?sources=0`);
-      live = new Map(pts.map((x, i) => [x.name, j.durations[0][i + 1] == null ? null : j.durations[0][i + 1] / 60])); $('locmsg').textContent = ''; drawBase(); shops(); spots();
+      live = new Map(pts.map((x, i) => [x.name, j.durations[0][i + 1] == null ? null : j.durations[0][i + 1] / 60])); $('locmsg').textContent = ''; drawBase(); shops(); spots(); if (days.length) render();
     } catch { $('locmsg').textContent = 'Driving times did not load. Choose a town instead.'; }
   }, () => { $('locmsg').textContent = 'Location was refused. Choose a town instead.'; }, { timeout: 10000 });
 };
