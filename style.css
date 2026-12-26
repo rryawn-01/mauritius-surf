@@ -23,10 +23,10 @@ main>section{padding:48px max(16px,calc((100vw - 1200px)/2))}main>section:nth-ch
 #week [aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--bg),0 0 0 2px var(--ink)}#week .past{opacity:.4}
 #detail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:28px}ul{padding-left:20px;margin:0 0 14px}
 #tide{width:100%;height:150px;display:block}
-#spots,#shops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px 36px;margin-bottom:28px}
-#spots article,#shops article{border-top:2px solid var(--ink);padding-top:14px}#spots p,#shops p{margin-bottom:8px}
+#spots,#shops,#nearby{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px 36px;margin-bottom:28px}
+#spots article,#shops article,#nearby article{border-top:2px solid var(--ink);padding-top:14px}#spots p,#shops p{margin-bottom:8px}
 .pill{display:inline-block;border-radius:6px;padding:3px 10px;font-size:14px;font-weight:600}
-#shops dl{display:grid;grid-template-columns:96px minmax(0,1fr);gap:5px 12px;font-size:15px;margin:10px 0}#shops dt{color:var(--soft)}#shops dd{margin:0}
+#shops dl,#nearby dl{display:grid;grid-template-columns:96px minmax(0,1fr);gap:5px 12px;font-size:15px;margin:10px 0}#shops dt,#nearby dt{color:var(--soft)}#shops dd,#nearby dd{margin:0}
 .links{display:flex;flex-wrap:wrap;gap:0 20px}.links a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 #wetsuit{font-size:20px;line-height:1.4}.tips li{margin-bottom:6px;max-width:70ch}.sos{font-size:18px}.sos b{font-size:32px;color:var(--coral);margin:0 4px 0 14px}.sos b:first-child{margin-left:0}
 summary{min-height:44px;cursor:pointer;font-weight:600}
@@ -42,3 +42,4 @@ summary{min-height:44px;cursor:pointer;font-weight:600}
 #week .small[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}.pin.small{background:#fff;color:#062a2b}
 blockquote{margin:12px 0;font-style:italic}cite{display:block;font-size:14px;font-style:normal;color:var(--soft)}
 .sos{display:flex;flex-wrap:wrap;gap:4px 28px}.sos b,.sos b:first-child{margin:0 8px 0 0}
+#nearby{grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}#nearby dd a{display:inline-block;padding:3px 0;font-weight:600}#spots blockquote{font-size:15px}

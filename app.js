@@ -15,9 +15,9 @@ const lv = () => DATA.levels[level], mine = () => DATA.spots.filter(s => level >
 let hours = {}, days = [], picked = null, spotId = 'tamarin', base = store.get('mu-base') || 'flic', live = null, cyclone = null, fetchedAt = 0, first = true, stale = false;
 if (!DATA.bases[base]) base = 'flic';
 
-async function get(url, tries = 3) {
+async function get(url, tries = 3, as = 'json') {
   for (let i = 1; ; i++) {
-    try { const r = await fetch(url, { signal: AbortSignal.timeout(15000) }); if (!r.ok) throw Error(r.status); return await r.json(); }
+    try { const r = await fetch(url, { signal: AbortSignal.timeout(15000) }); if (!r.ok) throw Error(r.status); return await r[as](); }
     catch (e) { if (i >= tries) throw e; await new Promise(r => setTimeout(r, 2000 * i + Math.random() * 1000)); }
   }
 }
@@ -27,8 +27,8 @@ async function load() {
   const lat = k => DATA.spots.map(s => s[k][0]).join(), lon = k => DATA.spots.map(s => s[k][1]).join(), tz = '&timezone=Indian%2FMauritius&forecast_days=7&past_days=1';
   const sea = `https://marine-api.open-meteo.com/v1/marine?latitude=${lat('sea')}&longitude=${lon('sea')}&hourly=wave_height,swell_wave_height,swell_wave_period,swell_wave_direction,secondary_swell_wave_height,secondary_swell_wave_period,secondary_swell_wave_direction,wind_wave_height,wind_wave_period,wind_wave_direction,sea_surface_temperature,sea_level_height_msl${tz}`;
   const air = `https://api.open-meteo.com/v1/forecast?latitude=${lat('at')}&longitude=${lon('at')}&hourly=temperature_2m,precipitation,precipitation_probability,weather_code,wind_speed_10m,wind_gusts_10m,wind_direction_10m,uv_index&daily=sunrise,sunset${tz}`;
-  const [m, w, c] = await Promise.allSettled([get(sea), get(air), get('https://www.gdacs.org/gdacsapi/api/events/geteventlist/EVENTS4APP', 1)]);
-  cyclone = c.status === 'fulfilled' ? nearestCyclone(c.value) : { failed: true };
+  loadCyclone();
+  const [m, w] = await Promise.allSettled([get(sea), get(air)]);
   if (m.status === 'fulfilled' && w.status === 'fulfilled') {
     const pack = { at: Date.now(), sea: list(m.value), air: list(w.value) };
     store.set(KEY, pack); use(pack, false);
@@ -39,9 +39,20 @@ async function load() {
   }
   $('refresh').disabled = false;
 }
-function nearestCyclone(j) {
-  return (j.features || []).filter(f => f.properties?.eventtype === 'TC' && String(f.properties.iscurrent) === 'true' && f.geometry?.type === 'Point')
-    .map(f => ({ name: f.properties.name, km: RULES.km([-20.3, 57.5], [f.geometry.coordinates[1], f.geometry.coordinates[0]]) })).sort((a, b) => a.km - b.km)[0] || null;
+// Cyclones load on their own, so a slow feed never holds up the forecast.
+// GDACS gives positions. The US Navy (JTWC) feed is the independent backup. A failed check repeats every minute.
+let cycloneBusy = false;
+async function loadCyclone() {
+  if (cycloneBusy) return; cycloneBusy = true;
+  const day = n => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10), G = 'https://www.gdacs.org/gdacsapi/api/events/geteventlist/';
+  const small = get(`${G}SEARCH?eventlist=TC&fromDate=${day(-10)}&toDate=${day(1)}&alertlevel=Green;Orange;Red`).then(RULES.gdacs);
+  const backup = get('https://www.metoc.navy.mil/jtwc/rss/jtwc.rss', 3, 'text').then(RULES.jtwc); backup.catch(() => {});
+  let found, ok = true;
+  try { found = await small; } catch { try { found = await get(G + 'EVENTS4APP').then(RULES.gdacs); } catch { try { found = await backup; } catch { ok = false; } } }
+  if (ok) { cyclone = { at: Date.now(), ...(found ? { name: found.name, km: Number.isFinite(found.km) ? found.km : null } : {}) }; store.set('mu-cyclone', cyclone); }
+  else { const old = store.get('mu-cyclone'); cyclone = old && Date.now() - old.at < 6 * 36e5 ? old : { failed: true }; setTimeout(loadCyclone, 6e4); }
+  cycloneBusy = false;
+  if (days.length) { rateAll(); render(); } else showAlert();
 }
 function use(pack, old) {
   fetchedAt = pack.at; stale = old; hours = {};
@@ -56,7 +67,7 @@ function use(pack, old) {
         code: n(a.weather_code[k]), wind: n(a.wind_speed_10m[k]), gust: n(a.wind_gusts_10m[k]), windDir: n(a.wind_direction_10m[k]), uv: n(a.uv_index[k]),
         waveH: g('wave_height'), swellH: g('swell_wave_height'), swellT: g('swell_wave_period'), swellD: g('swell_wave_direction'), swell2H: g('secondary_swell_wave_height'), swell2T: g('secondary_swell_wave_period'), swell2D: g('secondary_swell_wave_direction'),
         windH: g('wind_wave_height'), windT: g('wind_wave_period'), windD: g('wind_wave_direction'), water: g('sea_surface_temperature'), tide: sl, tideNext: j === undefined ? NaN : n(m.sea_level_height_msl[j + 1]), tideFrac: (sl - r[0]) / (r[1] - r[0]),
-        dark: t < mins(up) || t > mins(down), dim: t < mins(up) + 60 || t > mins(down) - 60, cyclone: cyclone?.km < 800 };
+        dark: t < mins(up) || t > mins(down), dim: t < mins(up) + 60 || t > mins(down) - 60 };
       return h;
     });
   });
@@ -66,7 +77,8 @@ function use(pack, old) {
   if (picked && picked < nowHour()) picked = null;
   if (first) { first = false; setLevel(level); } else render();
 }
-const rateAll = () => { for (const s of DATA.spots) for (const h of hours[s.id] || []) h.rating = RULES.rate(s, h, lv(), DATA.rules); };
+const rateAll = () => { for (const s of DATA.spots) for (const h of hours[s.id] || []) { h.cyclone = near(800); h.rating = RULES.rate(s, h, lv(), DATA.rules); } };
+const near = km => cyclone?.km != null && cyclone.km < km;
 // Good windows across all surf spots for this level, soonest day first. On the same day, levels 4 and 5 see the harder spots first.
 const windows = () => mine().filter(s => s.kind !== 'flat').flatMap(s => RULES.windows(hours[s.id] || [], nowHour(), lv().hours).map(w => ({ ...w, spot: s }))).sort((a, b) => a.day.localeCompare(b.day) || (level > 3 ? b.spot.levels[0] - a.spot.levels[0] : 0) || a.start - b.start);
 const at = (id, t) => hours[id]?.find(h => h.time === t);
@@ -74,8 +86,10 @@ const num = (v, d = 0) => Number.isFinite(v) ? v.toFixed(d) : 'n/a';
 function showAlert() {
   const msg = [];
   if (stale) msg.push(`No live forecast. This one was saved at ${clock(nowMu(fetchedAt))} on ${nowMu(fetchedAt).slice(8, 10)}.${nowMu(fetchedAt).slice(5, 7)}.`);
-  if (cyclone?.km < 1500) msg.push(`${cyclone.name} is about ${Math.round(cyclone.km)} km away. Check the official warnings.`);
-  if (cyclone?.failed) msg.push('Cyclone alerts did not load. Check the official warnings.');
+  if (cyclone?.name && cyclone.km == null) msg.push(`${cyclone.name}. Check the official warnings.`);
+  if (near(1500)) msg.push(`${cyclone.name} is about ${Math.round(cyclone.km)} km away. Check the official warnings.`);
+  if (cyclone?.failed) msg.push('Cyclone alerts are not loading. Check the official warnings.');
+  $('storm').textContent = cyclone?.at && !near(1500) && !(cyclone.name && cyclone.km == null) ? `No cyclone near Mauritius. Checked ${clock(nowMu(cyclone.at))}.` : '';
   $('alert').textContent = msg.join(' '); $('alert').hidden = !msg.length;
 }
 function render() {
@@ -124,15 +138,16 @@ function tide(t) {
   $('tidesum').textContent = turn.map((k, i) => k ? `${k} at about ${i}h (${num(hs[i].tide, 1)} m)` : '').filter(Boolean).join(', ') + '.';
 }
 const mins = p => live ? live.get(p.name) ?? null : p.drive ? p.drive[base] : null;
-const driveText = p => { const m = mins(p); return m == null ? '' : m < 3 ? 'You are there' : `${Math.round(m)} min drive`; };
+const driveText = p => { const m = mins(p); return m == null ? '' : m < 3 ? 'Close by' : `${Math.round(m)} min drive`; };
 const dirs = p => `https://www.google.com/maps/dir/?api=1&destination=${p.at.join('%2C')}`;
+const quote = (words, who, url) => `<blockquote>${words.startsWith('“') ? words : `"${words}"`}<cite>${url ? `<a href="${url}">${who}</a>` : who}</cite></blockquote>`;
 function spots() {
   const t = picked || nowHour();
   $('spots').innerHTML = mine().map(s => { const r = at(s.id, t)?.rating || { level: 'unknown', reasons: ['No forecast'] };
-    return `<article><h3>${s.name}</h3><p><span class="pill ${r.level}">${word(s, r.level)}</span> ${driveText(s)}</p><p>${esc(r.reasons[0])}.</p><p>${s.text} ${s.watch}</p><p class="links"><a href="${dirs(s)}">Directions</a><a href="${s.src}">Source</a></p></article>`; }).join('');
+    return `<article><h3>${s.name}</h3><p><span class="pill ${r.level}">${word(s, r.level)}</span> ${driveText(s)}</p><p>${esc(r.reasons[0])}.</p><p>${s.text} ${s.watch}</p>${(s.said || []).filter(q => !q[3] || (level >= q[3][0] && level <= q[3][1])).map(q => quote(q[0], q[1], q[2])).join('')}<p class="links"><a href="${dirs(s)}">Directions</a><a href="${s.src}">Source</a></p></article>`; }).join('');
 }
 function shops() {
-  $('shops').innerHTML = DATA.shops.map(s => `<article><h3>${s.name}</h3><p>${s.tag}. ${s.where}${driveText(s) ? ', ' + driveText(s) : ''}.</p><dl>${s.facts.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>${s.quote ? `<blockquote>"${s.quote[0]}"<cite>${s.quote[1]}</cite></blockquote>` : ''}<p class="links">${s.tel ? `<a href="tel:${s.tel.replace(/ /g, '')}">${s.tel}</a>` : ''}${s.wa ? `<a href="https://wa.me/${s.wa}">WhatsApp</a>` : ''}${s.at ? `<a href="${dirs(s)}">Directions</a>` : ''}<a href="${s.url}">Website</a></p></article>`).join('');
+  $('shops').innerHTML = DATA.shops.map(s => `<article><h3>${s.name}</h3><p>${s.tag}. ${s.where}${driveText(s) ? ', ' + driveText(s).toLowerCase() : ''}.</p><dl>${s.facts.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>${s.quote ? quote(...s.quote) : ''}<p class="links">${s.tel ? `<a href="tel:${s.tel.replace(/ /g, '')}">${s.tel}</a>` : ''}${s.wa ? `<a href="https://wa.me/${s.wa}">WhatsApp</a>` : ''}${s.at ? `<a href="${dirs(s)}">Directions</a>` : ''}<a href="${s.url}">Website</a></p></article>`).join('');
 }
 let map, layer;
 function pins() {
@@ -149,6 +164,7 @@ if (window.L) {
 }
 const drawBase = () => { $('base').innerHTML = (live ? '<option value="me">My location</option>' : '') + Object.entries(DATA.bases).map(([k, b]) => `<option value="${k}">${b.name}</option>`).join(''); $('base').value = live ? 'me' : base; };
 $('checked').textContent = DATA.checked;
+$('nearby').innerHTML = DATA.nearby.map(a => `<article><h3>${a.name}</h3><dl>${a.places.map(([k, n, t, p], i) => `<dt>${i && a.places[i - 1][0] === k ? '' : k}</dt><dd>${p ? `<a href="${dirs({ at: p })}">${n}</a>` : `<b>${n}</b>`}${t ? ', ' + t.replace(/\+230 [\d ]+\d/, n => `<a href="tel:${n.replace(/ /g, '')}">${n}</a>`) : ''}</dd>`).join('')}</dl></article>`).join('');
 $('levels').innerHTML = Object.entries(DATA.levels).map(([k, l]) => `<label title="${l.name}"><input type="radio" name="level" value="${k}" aria-label="${k}, ${l.name}"><span>${k}</span></label>`).join('');
 function setLevel(n) {
   level = n; store.set('mu-level', n); document.querySelector(`#levels [value="${n}"]`).checked = true;

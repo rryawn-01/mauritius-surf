@@ -77,6 +77,17 @@ const RULES = (() => {
     const r = Math.PI / 180, x = Math.sin((c - a) * r / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin((d - b) * r / 2) ** 2;
     return 12742 * Math.asin(Math.sqrt(x));
   }
-  return { compass, share, periodFactor, surfHeight, rate, windows, km };
+  // Nearest active cyclone from GDACS, or null. Throws if the reply is not a GDACS list.
+  function gdacs(j) {
+    if (!Array.isArray(j?.features)) throw Error('not a GDACS list');
+    return j.features.filter(f => f.properties?.eventtype === 'TC' && String(f.properties.iscurrent) === 'true' && f.geometry?.type === 'Point' && finite(...f.geometry.coordinates.slice(0, 2)))
+      .map(f => ({ name: f.properties.name, km: km([-20.3, 57.5], [f.geometry.coordinates[1], f.geometry.coordinates[0]]) })).sort((a, b) => a.km - b.km)[0] || null;
+  }
+  // The US Navy feed has no positions. Returns null when it says the Southern Hemisphere is clear.
+  function jtwc(text) {
+    if (!/JTWC TROPICAL CYCLONE/i.test(text)) throw Error('not the JTWC feed');
+    return /No Active Tropical Warnings in[^<]*Southern Hemisphere/i.test(text) ? null : { name: 'A cyclone may be active in the Southern Hemisphere', km: NaN };
+  }
+  return { gdacs, jtwc, compass, share, periodFactor, surfHeight, rate, windows, km };
 })();
 if (typeof module !== 'undefined') module.exports = RULES;

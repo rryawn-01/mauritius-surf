@@ -9,4 +9,4 @@ The page loads live data in the browser on opening and every 15 minutes. It need
 - `app.js`: data loading and display.
 - `tests/`: run with `node --test tests/*.test.js`.
 
-Data: Open-Meteo (weather and marine), GDACS (cyclones), OpenStreetMap (map), OSRM (driving times). Leaflet 1.9.4 is included under its BSD 2-Clause licence.
+Data: Open-Meteo (weather and marine), GDACS and JTWC (cyclones), OpenStreetMap (map), OSRM (driving times). Leaflet 1.9.4 is included under its BSD 2-Clause licence.
