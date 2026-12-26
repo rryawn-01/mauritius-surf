@@ -88,6 +88,26 @@ const RULES = (() => {
     if (!/JTWC TROPICAL CYCLONE/i.test(text)) throw Error('not the JTWC feed');
     return /No Active Tropical Warnings in[^<]*Southern Hemisphere/i.test(text) ? null : { name: 'A cyclone may be active in the Southern Hemisphere', km: NaN };
   }
-  return { gdacs, jtwc, compass, share, periodFactor, surfHeight, rate, windows, km };
+  // Official tide. turns: [[ms, H or L, metres]]. tideAt gives the height between two turns, or NaN outside the table.
+  const ms = t => Date.parse(t + 'Z');
+  const turns = table => Object.entries(table).flatMap(([d, s]) => s.split(' ').map(x => [ms(`${d}T${x.slice(0, 5)}`), x[5], +x.slice(6) / 100])).sort((a, b) => a[0] - b[0]);
+  function tideAt(list, t) {
+    const i = list.findIndex(x => x[0] > t); if (i < 1) return NaN;
+    const [a, , p] = list[i - 1], [b, , q] = list[i];
+    return p + (q - p) * (1 - Math.cos(Math.PI * (t - a) / (b - a))) / 2;
+  }
+  // A bigger official swell than the model lowers "good" and "too small" to "take care" for levels 1 to 3.
+  function official(spot, h, r, n, b) {
+    if (!b || n > 3 || spot.kind === 'flat' || h.time < b.from || h.time >= b.until || !(b.swell > h.waveH * 1.4) || !['good', 'small'].includes(r.level)) return r;
+    return { ...r, level: 'caution', reasons: [`Official bulletin says ${b.swell} m swell, more than this forecast. Ask the surf school first`, ...r.reasons] };
+  }
+  // Do the forecast models agree? waves in metres, winds in km/h, one value per model.
+  function agree(waves, winds) {
+    waves = waves.filter(Number.isFinite); winds = winds.filter(Number.isFinite);
+    if (waves.length < 2 || winds.length < 2) return null;
+    const r = v => [Math.min(...v), Math.max(...v)], a = r(waves), b = r(winds);
+    return { waves: a, winds: b, close: a[1] - a[0] <= Math.max(0.3, a[1] * 0.25) && b[1] - b[0] <= 12 };
+  }
+  return { ms, turns, tideAt, agree, official, gdacs, jtwc, compass, share, periodFactor, surfHeight, rate, windows, km };
 })();
 if (typeof module !== 'undefined') module.exports = RULES;
