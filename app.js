@@ -9,9 +9,11 @@ const dayText = d => { const t = nowMu().slice(0, 10); return d === t ? 'today' 
 const clock = t => `${+t.slice(11, 13)}h${t.slice(14, 16)}`;
 const WMO = c => c === 0 ? 'Clear' : c <= 2 ? 'Partly cloudy' : c === 3 ? 'Cloudy' : c <= 48 ? 'Fog' : c <= 57 ? 'Drizzle' : c <= 67 ? 'Rain' : c <= 77 ? 'Snow' : c <= 82 ? 'Showers' : c <= 86 ? 'Snow showers' : 'Thunderstorm';
 const LABEL = { good: 'Good', caution: 'Take care', small: 'Too small', no: 'Stay out', unknown: 'No forecast' };
-const word = (spot, r) => spot.kind === 'flat' && r === 'good' ? 'Good for practice' : LABEL[r];
+const word = (spot, r) => spot.kind === 'beach' && r === 'no' ? 'Not now' : spot.kind === 'flat' && r === 'good' ? 'Good for practice' : LABEL[r];
 let level = +store.get('mu-level') || 1; if (!DATA.levels[level]) level = 1;
-const lv = () => DATA.levels[level], mine = () => DATA.spots.filter(s => level >= s.levels[0] && level <= s.levels[1]);
+let mode = store.get('mu-mode') === 'beach' ? 'beach' : 'surf';
+const beachy = () => mode === 'beach', PLACES = DATA.leisure.flatMap(g => g.places);
+const lv = () => beachy() ? { ...DATA.levels[level], hours: [8, 18] } : DATA.levels[level], mine = () => beachy() ? DATA.beaches : DATA.spots.filter(s => level >= s.levels[0] && level <= s.levels[1]);
 const TURNS = RULES.turns(DATA.tides);
 let suns = {}, best = null, hours = {}, days = [], picked = null, spotId = 'tamarin', base = store.get('mu-base') || 'flic', live = null, cyclone = null, fetchedAt = 0, first = true, stale = false;
 if (!DATA.bases[base]) base = 'flic';
@@ -81,10 +83,10 @@ function use(pack, old) {
   if (picked && picked < nowHour()) picked = null;
   if (first) { first = false; setLevel(level); } else render();
 }
-const rateAll = () => { for (const s of DATA.spots) for (const h of hours[s.id] || []) { h.cyclone = near(800); h.rating = RULES.official(s, h, RULES.rate(s, h, lv(), DATA.rules), level, DATA.bulletin); } };
+const rateAll = () => { for (const s of DATA.spots) for (const h of hours[s.id] || []) { h.cyclone = near(800); h.rating = RULES.official(s, h, RULES.rate(s, h, lv(), DATA.rules), level, DATA.bulletin); } for (const b of DATA.beaches) hours[b.id] = (hours[b.like] || []).map(h => ({ ...h, rating: RULES.beach(b, h, DATA.bulletin) })); };
 const near = km => cyclone?.km != null && cyclone.km < km;
 // Good windows across all surf spots for this level, soonest day first. On the same day, levels 4 and 5 see the harder spots first.
-const windows = () => mine().filter(s => s.kind !== 'flat').flatMap(s => RULES.windows(hours[s.id] || [], nowHour(), lv().hours).map(w => ({ ...w, spot: s }))).sort((a, b) => a.day.localeCompare(b.day) || (level > 3 ? b.spot.levels[0] - a.spot.levels[0] : 0) || a.start - b.start);
+const windows = () => mine().filter(s => s.kind !== 'flat').flatMap(s => RULES.windows(hours[s.id] || [], nowHour(), lv().hours).map(w => ({ ...w, spot: s }))).sort((a, b) => a.day.localeCompare(b.day) || (!beachy() && level > 3 ? b.spot.levels[0] - a.spot.levels[0] : 0) || a.start - b.start);
 const at = (id, t) => hours[id]?.find(h => h.time === t);
 const num = (v, d = 0) => Number.isFinite(v) ? v.toFixed(d) : 'n/a';
 function showAlert() {
@@ -97,18 +99,18 @@ function showAlert() {
   $('alert').textContent = msg.join(' '); $('alert').hidden = !msg.length;
 }
 function render() {
-  const t = picked || nowHour(), spot = DATA.spots.find(s => s.id === spotId), h = at(spotId, t);
+  const t = picked || nowHour(), spot = mine().find(s => s.id === spotId), h = at(spotId, t);
   showAlert(); $('backnow').hidden = !picked;
   const age = Date.now() - fetchedAt > 36e5; $('stamp').textContent = `Updated ${clock(nowMu(fetchedAt))}, Mauritius time${age ? '. Press Refresh' : ''}`;
   const b = DATA.bulletin, on = nowMu() >= b.from && nowMu() < b.until; $('official').innerHTML = on ? `<b>Met service, ${b.issued}.</b> ${b.text}` : ''; $('official').hidden = !on;
   const wins = windows(), w = wins[0], today = nowMu().slice(0, 10), hr = +nowMu().slice(11, 13), here = w?.spot || spot, cur = at(here.id, nowHour())?.rating;
   const span = x => `${x.start}h-${x.end}h`;
-  $('verdict').textContent = !w ? `Nothing good at level ${level} this week` : w.day === today && w.start <= hr ? `${w.spot.name}, now until ${w.end}h` : `${w.spot.name}, ${dayText(w.day)} ${span(w)}`;
+  $('verdict').textContent = !w ? beachy() ? 'No good beach weather this week' : `Nothing good at level ${level} this week` : w.day === today && w.start <= hr ? `${w.spot.name}, now until ${w.end}h` : `${w.spot.name}, ${dayText(w.day)} ${span(w)}`;
   best = w || null; $('plan').hidden = !w;
   const next = w && wins.find(x => x.day !== w.day);
-  $('lead').textContent = (cur ? `${here.name.split(',')[0]} now: ${LABEL[cur.level].toLowerCase()}. ${cur.reasons[0]}.` : '') + (next ? ` Next: ${next.spot === here ? '' : next.spot.name.split(',')[0] + ', '}${dayText(next.day)} ${span(next)}.` : '');
+  $('lead').textContent = (cur ? `${here.name.split(',')[0]} now: ${word(here, cur.level).toLowerCase()}. ${cur.reasons[0]}.` : '') + (next ? ` Next: ${next.spot === here ? '' : next.spot.name.split(',')[0] + ', '}${dayText(next.day)} ${span(next)}.` : '');
   if (h) {
-    const surf = spot.kind === 'flat' ? ['Surf', 'Flat', 'lagoon'] : ['Surf at beach', `${num(h.rating.height, 1)} m`, 'estimate'];
+    const surf = beachy() ? ['Waves offshore', `${num(h.waveH, 1)} m`, spot.open ? 'reach the beach' : 'reef in front'] : spot.kind === 'flat' ? ['Surf', 'Flat', 'lagoon'] : ['Surf at beach', `${num(h.rating.height, 1)} m`, 'estimate'];
     $('now').innerHTML = [surf, ['Swell offshore', `${num(h.swellH, 1)} m`, `${num(h.swellT)} s from ${RULES.compass(h.swellD)}`], ['Wind', `${num(h.wind)} km/h`, `from ${RULES.compass(h.windDir)}, gusts ${num(h.gust)}`],
       ['Tide', h.tideNext > h.tide ? 'Rising' : 'Falling', `${num(h.tide, 1)} m`], ['Weather', `${num(h.temp)}°C`, `${WMO(h.code)}, rain ${num(h.rainP)}%`], ['Water', `${num(h.water)}°C`, `UV index ${num(h.uv)}`]]
       .map(([a, b, c]) => `<div><dt>${a}</dt><dd><b>${b}</b>${c}</dd></div>`).join('');
@@ -123,6 +125,7 @@ function render() {
 // Second opinion: the same hour from three wave models and three wind models, for the chosen spot only.
 const second = {};
 async function models(spot, t) {
+  if (beachy()) return void ($('models').textContent = '');
   const el = $('models'), key = spot.id; let s = second[key]; el.textContent = '';
   if (!s || s.at !== fetchedAt) {
     const q = (k, v, m) => `?latitude=${spot[k][0]}&longitude=${spot[k][1]}&hourly=${v}&models=${m}&timezone=Indian%2FMauritius&forecast_days=7`;
@@ -139,7 +142,7 @@ function week(spot, t) {
   const hs = [...Array(11)].map((_, i) => i + 7), pad = n => String(n).padStart(2, '0'), focus = document.activeElement?.dataset?.t;
   $('week').tHead.innerHTML = `<tr><th scope="col">Hour</th>${hs.map(h => `<th scope="col">${h}</th>`).join('')}</tr>`;
   $('week').tBodies[0].innerHTML = days.map(d => `<tr><th scope="row">${dayName(d)} ${innerWidth > 500 ? d.slice(8, 10) + '.' + d.slice(5, 7) : d.slice(8, 10)}</th>${hs.map(n => {
-    const time = `${d}T${pad(n)}:00`, h = at(spot.id, time), r = h?.rating || { level: 'unknown' }, past = time < nowHour(), v = Number.isFinite(r.height) ? r.height.toFixed(1) : { good: '✓', caution: '!', no: '×' }[r.level] || '?';
+    const time = `${d}T${pad(n)}:00`, h = at(spot.id, time), r = h?.rating || { level: 'unknown' }, past = time < nowHour(), v = Number.isFinite(r.height) ? r.height.toFixed(1) : beachy() && Number.isFinite(h?.temp) ? `${Math.round(h.temp)}°` : { good: '✓', caution: '!', no: '×' }[r.level] || '?';
     return `<td><button type="button" data-t="${time}" class="${r.level}${past ? ' past' : ''}" ${past ? 'disabled' : ''} aria-pressed="${time === t}" aria-label="${dayText(d)} ${n}h, ${word(spot, r.level)}${Number.isFinite(r.height) ? ', ' + r.height.toFixed(1) + ' metres' : ''}" title="${esc(word(spot, r.level))}${r.reasons ? ': ' + esc(r.reasons[0]) : ''}">${v}</button></td>`;
   }).join('')}</tr>`).join('');
   if (focus) document.querySelector(`[data-t="${focus}"]`)?.focus();
@@ -171,20 +174,22 @@ function spots() {
   $('spots').innerHTML = mine().map(s => { const r = at(s.id, t)?.rating || { level: 'unknown', reasons: ['No forecast'] };
     return `<article><h3>${s.name}</h3><p><span class="pill ${r.level}">${word(s, r.level)}</span> ${driveText(s)}</p><p>${esc(r.reasons[0])}.</p><p>${s.text} ${s.watch}</p>${(s.said || []).filter(q => !q[3] || (level >= q[3][0] && level <= q[3][1])).map(q => quote(q[0], q[1], q[2])).join('')}<p class="links"><a href="${dirs(s)}">Directions</a><a href="${s.src}">Source</a></p></article>`; }).join('');
 }
+const card = s => `<article><h3>${s.name}</h3><p>${s.tag}.${s.where || driveText(s) ? ' ' + (s.where ? [s.where, driveText(s).toLowerCase()].filter(Boolean).join(', ') : driveText(s)) + '.' : ''}</p><dl>${s.facts.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>${s.quote ? quote(...s.quote) : ''}<p class="links">${s.tel ? `<a href="tel:${s.tel.replace(/ /g, '')}">${s.tel}</a>` : ''}${s.wa ? `<a href="https://wa.me/${s.wa}">WhatsApp</a>` : ''}${s.at ? `<a href="${dirs(s)}">Directions</a>` : ''}${s.url ? `<a href="${s.url}">Website</a>` : ''}</p></article>`;
 function shops() {
-  $('shops').innerHTML = DATA.shops.map(s => `<article><h3>${s.name}</h3><p>${s.tag}. ${s.where}${driveText(s) ? ', ' + driveText(s).toLowerCase() : ''}.</p><dl>${s.facts.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>${s.quote ? quote(...s.quote) : ''}<p class="links">${s.tel ? `<a href="tel:${s.tel.replace(/ /g, '')}">${s.tel}</a>` : ''}${s.wa ? `<a href="https://wa.me/${s.wa}">WhatsApp</a>` : ''}${s.at ? `<a href="${dirs(s)}">Directions</a>` : ''}<a href="${s.url}">Website</a></p></article>`).join('');
+  $('shops').innerHTML = DATA.shops.map(card).join('');
+  $('leisure').innerHTML = DATA.leisure.map(g => `<h3 class="group">${g.title}</h3><div class="cards">${g.places.map(card).join('')}</div>`).join('');
 }
 let map, layer;
 function pins() {
   if (!map) return; layer.clearLayers();
   const add = (p, cls, sign, html) => L.marker(p.at, { icon: L.divIcon({ className: `pin ${cls}`, html: sign, iconSize: [30, 30], iconAnchor: ({ shop: [-3, 15] })[cls] || [15, 15] }), title: p.name, alt: p.name, zIndexOffset: cls === 'shop' ? 0 : 500 }).bindPopup(html).addTo(layer);
   mine().filter(s => s.pin !== false).forEach(s => { const r = at(s.id, picked || nowHour())?.rating || { level: 'unknown', reasons: [''] }; add(s, r.level, { good: '✓', caution: '!', small: '~', no: '×', unknown: '?' }[r.level], `<b>${s.name}</b><br>${word(s, r.level)}<br>${esc(r.reasons[0])}<br><a href="${dirs(s)}">Directions</a>`); });
-  DATA.shops.filter(s => s.at).forEach(s => add(s, 'shop', 'S', `<b>${s.name}</b><br>${s.tag}<br>${s.tel || ''}<br><a href="${dirs(s)}">Directions</a>`));
+  (beachy() ? PLACES : DATA.shops).filter(s => s.at).forEach(s => add(s, 'shop', beachy() ? '•' : 'S', `<b>${s.name}</b><br>${s.tag}<br>${s.tel || ''}<br><a href="${dirs(s)}">Directions</a>`));
 }
 if (window.L) {
   map = L.map('map', { scrollWheelZoom: false }).fitBounds([[-20.49, 57.30], [-19.99, 57.60]]);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
-  const key = L.control({ position: 'topright' }); key.onAdd = () => { const d = L.DomUtil.create('div'); d.style.cssText = 'background:#fff;color:#062a2b;padding:6px 10px;border-radius:6px;font:14px/1.5 system-ui'; d.textContent = '✓ good · ! care · ~ small · × no · S shop'; return d; }; key.addTo(map);
+  const key = L.control({ position: 'topright' }); key.onAdd = () => { const d = L.DomUtil.create('div'); d.style.cssText = 'background:#fff;color:#062a2b;padding:6px 10px;border-radius:6px;font:14px/1.5 system-ui'; d.id = 'mapkey'; d.textContent = '✓ good · ! care · ~ small · × no · S shop'; return d; }; key.addTo(map);
   layer = L.layerGroup().addTo(map); new ResizeObserver(() => map.invalidateSize()).observe($('map'));
 }
 const drawBase = () => { $('base').innerHTML = (live ? '<option value="me">My location</option>' : '') + Object.entries(DATA.bases).map(([k, b]) => `<option value="${k}">${b.name}</option>`).join(''); $('base').value = live ? 'me' : base; };
@@ -197,10 +202,14 @@ function setLevel(n) {
   $('levelname').innerHTML = `<b>${l.name}.</b> ${l.about}`;
   $('limits').textContent = `Surf height in metres. Good for you: ${l.min.toFixed(1)}-${l.good.toFixed(1)} m, wind up to ${l.wind} km/h.`;
   $('avoid').textContent = hard.length ? `Not at your level: ${hard.map(s => s.name.split(',')[0]).join(', ')}.` : ''; $('avoid').hidden = !hard.length;
+  if (beachy()) { $('limits').textContent = 'Air temperature by hour. Good means dry, not too windy, and sun you can sit in.'; $('avoid').hidden = true; }
+  document.body.dataset.mode = mode; document.querySelector(`#modes [value="${mode}"]`).checked = true;
+  $('spotstitle').textContent = beachy() ? 'Beaches' : 'Spots for you'; if ($('mapkey')) $('mapkey').textContent = beachy() ? '✓ good · ! care · × not now · • things to do' : '✓ good · ! care · ~ small · × no · S shop';
   rateAll(); spotId = (days.length && windows()[0]?.spot.id) || mine()[0].id;
   $('spot').innerHTML = mine().map(s => `<option value="${s.id}">${s.name}</option>`).join(''); $('spot').value = spotId;
   if (days.length) render(); else { spots(); pins(); }
 }
+$('modes').onchange = e => { mode = e.target.value; store.set('mu-mode', mode); picked = null; setLevel(level); };
 $('levels').onchange = e => setLevel(+e.target.value);
 setLevel(level);
 drawBase(); shops(); spots(); pins();
@@ -211,21 +220,21 @@ $('backnow').onclick = () => { picked = null; render(); };
 $('refresh').onclick = load;
 const plan = () => `${best.spot.name}, ${dayName(best.day)} ${best.day.slice(8, 10)}.${best.day.slice(5, 7)}, ${best.start}h-${best.end}h`;
 $('share').onclick = async () => {
-  const text = `Surf at ${plan()}. Level ${level}.`, url = location.origin + location.pathname;
+  const text = `${beachy() ? 'Beach' : 'Surf at'} ${beachy() ? 'time: ' : ''}${plan()}. ${beachy() ? '' : `Level ${level}.`}`.trim(), url = location.origin + location.pathname;
   try { if (navigator.share) await navigator.share({ text, url }); else { await navigator.clipboard.writeText(`${text} ${url}`); $('planmsg').textContent = 'Copied.'; } }
   catch (e) { if (e.name !== 'AbortError') $('planmsg').textContent = 'Sharing did not work in this browser.'; }
 };
 $('calendar').onclick = () => {
   const utc = h => new Date(RULES.ms(`${best.day}T00:00`) + (h - 4) * 36e5).toISOString().replace(/[-:]|\.\d+/g, ''), txt = s => s.replace(/[,;]/g, '\\$&');
   const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Mauritius surf check//EN', 'BEGIN:VEVENT', `UID:${best.spot.id}-${best.day}-${best.start}@mauritius-surf`, `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g, '')}`, `DTSTART:${utc(best.start)}`, `DTEND:${utc(best.end)}`,
-    `SUMMARY:${txt('Surf, ' + best.spot.name)}`, `GEO:${best.spot.at.join(';')}`, `DESCRIPTION:${txt('Check the forecast again before you go. ' + location.origin + location.pathname)}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    `SUMMARY:${txt((beachy() ? 'Beach, ' : 'Surf, ') + best.spot.name)}`, `GEO:${best.spot.at.join(';')}`, `DESCRIPTION:${txt('Check the forecast again before you go. ' + location.origin + location.pathname)}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = `surf-${best.day}.ics`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4);
 };
 $('locate').onclick = () => {
   if (!navigator.geolocation) return void ($('locmsg').textContent = 'Location is not available in this browser.');
   $('locmsg').textContent = 'Finding your location…';
   navigator.geolocation.getCurrentPosition(async p => {
-    const me = [p.coords.latitude, p.coords.longitude], pts = [...DATA.spots, ...DATA.shops].filter(x => x.at);
+    const me = [p.coords.latitude, p.coords.longitude], pts = [...DATA.spots, ...DATA.beaches, ...DATA.shops, ...PLACES].filter(x => x.at);
     if (RULES.km(me, [-20.28, 57.55]) > 60) return void ($('locmsg').textContent = 'You are not in Mauritius, so the start point stays the same.');
     try {
       // Position is rounded to about 1 km before it is sent to the routing service.

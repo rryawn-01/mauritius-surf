@@ -1,16 +1,17 @@
 <!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mauritius surf check</title>
+<title>Mauritius surf and beach check</title>
 <meta name="description" content="Live surf, wind, tide and weather in Mauritius, rated for five surf levels, with spots and equipment rental.">
 <meta name="theme-color" content="#12b5b0"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.png">
-<link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="style.css?v=5"></head>
-<body>
+<link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="style.css?v=6"></head>
+<body data-mode="surf">
 <div id="alert" role="alert" hidden></div>
 <header>
   <section id="hero">
     <p class="top"><b>Mauritius surf check</b><span id="stamp">Loading live forecast…</span></p>
-    <fieldset id="level"><legend>Your level</legend><div id="levels"></div><p id="levelname"></p></fieldset>
+    <fieldset id="mode"><legend class="sr">Surf or beach</legend><div id="modes"><label><input type="radio" name="mode" value="surf" checked><span>Surf</span></label><label><input type="radio" name="mode" value="beach"><span>Beach</span></label></div></fieldset>
+    <fieldset id="level" class="surf"><legend>Your level</legend><div id="levels"></div><p id="levelname"></p></fieldset>
     <h1 id="verdict">Checking the sea…</h1>
     <p id="lead" aria-live="polite"></p>
     <p id="official" hidden></p>
@@ -33,18 +34,23 @@
     <h2>This week</h2>
     <div class="row"><label for="spot">Spot</label><select id="spot"></select></div>
     <p id="limits"></p>
-    <p class="legend"><span><i class="good"></i>Good</span><span><i class="caution"></i>Take care</span><span><i class="small-surf"></i>Too small</span><span><i class="no"></i>Stay out</span></p>
+    <p class="legend"><span><i class="good"></i>Good</span><span><i class="caution"></i>Take care</span><span class="surf"><i class="small-surf"></i>Too small</span><span><i class="no"></i><span class="surf">Stay out</span><span class="beach">Not now</span></span></p>
     <table id="week"><caption class="sr">Rating by day and hour, Mauritius time</caption><thead></thead><tbody></tbody></table>
     <div id="detail"><div><h3 id="dtitle"></h3><ul id="reasons"></ul><p id="models"></p></div><div><h3 id="ttitle">Tide</h3><svg id="tide" role="img" aria-labelledby="ttitle tidesum"></svg><p id="tidesum" class="small"></p><p id="sun" class="small"></p></div></div>
   </section>
   <section>
-    <h2>Spots for you</h2>
+    <h2 id="spotstitle">Spots for you</h2>
     <div class="row"><label for="base">Driving from</label><select id="base"></select><button id="locate" type="button">Use my location</button><span id="locmsg" class="small" role="status"></span></div>
     <div id="spots"></div>
     <p id="avoid"></p>
     <p>Live cameras at Le Morne: <a href="https://viewsurf.com/univers/plage/vue/18588-maurice-le-morne-le-morne-le-morne">Viewsurf</a> and <a href="https://www.skylinewebcams.com/en/webcam/mauritius/le-morne-brabant/le-morne/le-morne.html">SkylineWebcams</a>.</p>
   </section>
-  <section id="gear">
+  <section class="beach">
+    <h2>Things to do</h2>
+    <div id="leisure"></div>
+    <p class="small">Hours and prices checked 26.12.2026. Call before you go.</p>
+  </section>
+  <section id="gear" class="surf">
     <h2>Shops and rental</h2>
     <p id="wetsuit"></p>
     <div id="shops"></div>
@@ -70,5 +76,5 @@
     </details>
   </section>
 </main>
-<script src="vendor/leaflet.js"></script><script src="data.js?v=5"></script><script src="rules.js?v=5"></script><script src="app.js?v=5"></script>
+<script src="vendor/leaflet.js"></script><script src="data.js?v=6"></script><script src="rules.js?v=6"></script><script src="app.js?v=6"></script>
 </body></html>

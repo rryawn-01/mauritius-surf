@@ -61,6 +61,22 @@ const RULES = (() => {
     return { level: no.length ? 'no' : care.length ? 'caution' : 'good', height, reasons: [...no, ...care, ...ok] };
   }
 
+  // Beach day: dry, not too windy, sun not extreme, sea calm where waves reach the sand.
+  function beach(b, h, bulletin) {
+    if (!h || !finite(h.temp, h.wind, h.gust, h.code)) return { level: 'unknown', height: NaN, reasons: ['No forecast for this hour'] };
+    const no = [], care = [], swell = bulletin && h.time >= bulletin.from && h.time < bulletin.until ? Math.max(bulletin.swell, h.waveH || 0) : h.waveH;
+    if (h.cyclone) no.push('Cyclone within 800 km');
+    if (h.dark) no.push('Dark');
+    if (h.code >= 95) no.push('Thunderstorm');
+    if (h.gust > 60) no.push(`Gusts of ${Math.round(h.gust)} km/h`);
+    if (h.rainP >= 50 || (h.code >= 61 && h.code < 95)) care.push(`Rain likely, ${Math.round(h.rainP) || 0}%`);
+    if (h.wind > 28 || h.gust > 45) care.push('Windy, blowing sand');
+    if (b.open && !(swell < 1.5)) care.push('Waves on the beach, not for swimming');
+    else if (swell > 2.5) care.push('Big sea outside, so expect current in the lagoon');
+    if (b.river && h.rain24 > 20) care.push('Heavy rain in the past day, so stay out of the water by the river');
+    if (h.uv >= 8) care.push('Very strong sun, stay in the shade');
+    return { level: no.length ? 'no' : care.length ? 'caution' : 'good', height: NaN, reasons: [...no, ...care, ...(no.length || care.length ? [] : [`Dry, ${Math.round(h.temp)}°C, ${h.wind < 12 ? 'light wind' : Math.round(h.wind) + ' km/h wind'}`])] };
+  }
   // Runs of at least two "good" hours between the two given hours of a day.
   function windows(hours, from, [first, last]) {
     const out = []; let run = null;
@@ -108,6 +124,6 @@ const RULES = (() => {
     const r = v => [Math.min(...v), Math.max(...v)], a = r(waves), b = r(winds);
     return { waves: a, winds: b, close: a[1] - a[0] <= Math.max(0.3, a[1] * 0.25) && b[1] - b[0] <= 12 };
   }
-  return { ms, turns, tideAt, agree, official, gdacs, jtwc, compass, share, periodFactor, surfHeight, rate, windows, km };
+  return { beach, ms, turns, tideAt, agree, official, gdacs, jtwc, compass, share, periodFactor, surfHeight, rate, windows, km };
 })();
 if (typeof module !== 'undefined') module.exports = RULES;
