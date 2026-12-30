@@ -1,6 +1,6 @@
 # Mauritius surf check
 
-Surf conditions in Mauritius, rated for five levels from absolute beginner to seasoned expert, plus a Beach side with beaches and things to do. Map, weather and surf panel, 7-day hourly table, spots, and shops.
+Surf conditions in Mauritius, rated for five levels from absolute beginner to seasoned expert, plus a Beach side with beaches and things to do. It covers the west, north, and east coasts. Map, weather and surf panel, 7-day hourly table, spots, and shops.
 
 The page loads live data in the browser on opening and when Refresh is pressed, and opens without a connection from the last saved copy. It needs no server, build step, or API key.
 

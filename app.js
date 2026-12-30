@@ -1,5 +1,5 @@
 {
-const $ = id => document.getElementById(id), KEY = 'mu-surf-v1';
+const $ = id => document.getElementById(id), KEY = 'mu-surf-v2';
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
 const nowMu = (ms = Date.now()) => new Date(ms + 4 * 36e5).toISOString().slice(0, 16); // Mauritius is UTC+4 all year
@@ -188,7 +188,7 @@ function pins() {
   (beachy() ? PLACES : DATA.shops).filter(s => s.at).forEach(s => add(s, 'shop', beachy() ? '•' : 'S', `<b>${s.name}</b><br>${s.tag}<br>${s.tel || ''}<br><a href="${dirs(s)}">Directions</a>`));
 }
 if (window.L) {
-  map = L.map('map', { scrollWheelZoom: false }).fitBounds([[-20.49, 57.30], [-19.99, 57.60]]);
+  map = L.map('map', { scrollWheelZoom: false }).fitBounds([[-20.49, 57.30], [-19.99, 57.81]]);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
   const key = L.control({ position: 'topright' }); key.onAdd = () => { const d = L.DomUtil.create('div'); d.style.cssText = 'background:#fff;color:#062a2b;padding:6px 10px;border-radius:6px;font:14px/1.5 system-ui'; d.id = 'mapkey'; d.textContent = '✓ good · ! care · ~ small · × no · S shop'; return d; }; key.addTo(map);
   layer = L.layerGroup().addTo(map);
