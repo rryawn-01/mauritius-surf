@@ -23,7 +23,11 @@ test('never calls an unread page unchanged', () => {
 });
 test('a whole trip update: check, preview, apply, and back again', async () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'mu-')); for (const f of ['data', 'sw.js', 'index.html', 'data.js']) fs.cpSync(path.join(ROOT, f), path.join(root, f), { recursive: true });
-  const url = 'https://surf-mauritius.com/rent-a-surf/', dead = 'https://prydeclub.com/school/surfing/', web = {}, out = [];
+  // Fixed sample values, so later updates of the real data do not break this test.
+  const J = n => path.join(root, 'data', n + '.json'), edit = (n, f) => { const d = JSON.parse(fs.readFileSync(J(n))); f(d); fs.writeFileSync(J(n), JSON.stringify(d)); }, url = 'https://example.com/boards', dead = 'https://example.com/gone', web = {}, out = [], rec = (d, k) => d.find(f => L.id(f) === k);
+  edit('places', d => { L.set(d, ['shops', 'Tamarin Bay Surf School', 'facts', 'Boards', 1], "Rs 500 for 1 hour, Rs 1'000 for 2 hours"); L.set(d, ['shops', 'Pryde Club', 'url'], dead); });
+  edit('facts', d => { rec(d, 'shops / Tamarin Bay Surf School / facts / Boards / 1').source = url; rec(d, 'shops / Pryde Club / url').source = dead; rec(d, 'tides').until = '2027-01-31'; });
+  edit('sources', d => { d[url] = d[dead] = { kind: 'business', state: 'new', read: null }; });
   const read = async u => u === dead ? { state: 'gone' } : { state: 'ok', blocks: web[u] || ['Welcome to the page', 'Board Rs 500, Rs 1000, Rs 1500', 'Open 9:00 to 17:00'] };
   let v = 1; const mk = today => updater({ root, read, osm: async ids => Object.fromEntries(ids.map(i => [i, { version: v, tags: {} }])), today, gap: 0, log: s => out.push(s) }), files = () => ['places', 'facts', 'prints', 'sources', 'changes'].map(n => fs.readFileSync(path.join(root, 'data', n + '.json'), 'utf8')).join();
   await mk('2027-01-10').start(); const u = mk('2027-02-10'), before = files();
