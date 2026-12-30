@@ -36,4 +36,4 @@ Run this before a trip. It re-reads the sources for one area, shows what changed
 - After 365 days: descriptions.
 - On its end date: holiday notes and the tide table.
 
-A fact whose source page has not changed is confirmed without reading. A page that refuses automatic reading is never counted as unchanged. A new place needs an entry in `places.json` and a record for each of its facts, and the build stops if one is missing. After adding places, run `node update/update.js start` to record all sources again. Emergency numbers, first aid, and camera links are in `index.html` and are not covered.
+A fact whose source page has not changed is confirmed without reading. A page that refuses automatic reading is never counted as unchanged. A new place needs an entry in `places.json`, with a position (`at`) or a quadrant (`quad`), and a record for each of its facts, and the build stops if one is missing. After adding places, run `node update/update.js start` to record all sources again. Emergency numbers, first aid, and camera links are in `index.html` and are not covered.

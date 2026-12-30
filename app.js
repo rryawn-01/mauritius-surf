@@ -15,8 +15,13 @@ let mode = store.get('mu-mode') === 'beach' ? 'beach' : 'surf';
 const beachy = () => mode === 'beach', PLACES = DATA.leisure.flatMap(g => g.places);
 const lv = () => beachy() ? { ...DATA.levels[level], hours: [8, 18] } : DATA.levels[level], mine = () => beachy() ? DATA.beaches : DATA.spots.filter(s => level >= s.levels[0] && level <= s.levels[1]);
 const TURNS = RULES.turns(DATA.tides);
-let suns = {}, best = null, hours = {}, days = [], picked = null, spotId = 'tamarin', base = store.get('mu-base') || 'flic', live = null, cyclone = null, fetchedAt = 0, first = true, stale = false;
-if (!DATA.bases[base]) base = 'flic';
+let suns = {}, best = null, hours = {}, days = [], picked = null, spotId = 'tamarin', base = store.get('mu-from') || 'moka', chosen = false, refused = false, touched = false, live = null, cyclone = null, fetchedAt = 0, first = true, stale = false;
+if (!DATA.bases[base]) base = 'moka';
+// Lists and dropdowns: by quadrant, then A to Z.
+const byName = (a, b) => a.name.localeCompare(b.name, 'en');
+const quads = items => Object.entries(RULES.QUADS).map(([k, title]) => ({ title, items: items.filter(p => RULES.quad(p) === k).sort(byName) })).filter(g => g.items.length);
+const grouped = (items, html) => quads(items).map(g => `<h3 class="group">${g.title}</h3>${g.items.map(html).join('')}`).join('');
+const options = items => quads(items).map(g => `<optgroup label="${g.title}">${g.items.map(p => `<option value="${p.id}">${p.name}</option>`).join('')}</optgroup>`).join('');
 
 async function get(url, tries = navigator.onLine === false ? 1 : 3, as = 'json') {
   for (let i = 1; ; i++) {
@@ -26,7 +31,7 @@ async function get(url, tries = navigator.onLine === false ? 1 : 3, as = 'json')
 }
 const list = v => Array.isArray(v) ? v : [v];
 async function load() {
-  $('refresh').disabled = true; if (!first) $('bulletin').src = $('bulletin').src;
+  findStart(); $('refresh').disabled = true; if (!first) $('bulletin').src = $('bulletin').src;
   const lat = k => DATA.spots.map(s => s[k][0]).join(), lon = k => DATA.spots.map(s => s[k][1]).join(), tz = '&timezone=Indian%2FMauritius&forecast_days=7&past_days=1';
   const sea = `https://marine-api.open-meteo.com/v1/marine?latitude=${lat('sea')}&longitude=${lon('sea')}&hourly=wave_height,swell_wave_height,swell_wave_period,swell_wave_direction,secondary_swell_wave_height,secondary_swell_wave_period,secondary_swell_wave_direction,wind_wave_height,wind_wave_period,wind_wave_direction,sea_surface_temperature,sea_level_height_msl${tz}`;
   const air = `https://api.open-meteo.com/v1/forecast?latitude=${lat('at')}&longitude=${lon('at')}&hourly=temperature_2m,precipitation,precipitation_probability,weather_code,wind_speed_10m,wind_gusts_10m,wind_direction_10m,uv_index&daily=sunrise,sunset${tz}`;
@@ -172,13 +177,13 @@ const quote = (words, who, url) => `<blockquote>${words.startsWith('“') ? word
 const toilets = k => { const w = DATA.toilets[k]; return `<p class="wc"><b>Toilets:</b> ${w.places.map(([n, a, b]) => `<a href="${dirs({ at: [a, b] })}">${n}</a>`).join(', ')}. ${w.note}</p>`; };
 function spots() {
   const t = picked || nowHour();
-  $('spots').innerHTML = mine().map(s => { const r = at(s.id, t)?.rating || { level: 'unknown', reasons: ['No forecast'] };
-    return `<article><h3>${s.name}</h3><p><span class="pill ${r.level}">${word(s, r.level)}</span> ${driveText(s)}</p><p>${esc(r.reasons[0])}.</p><p>${s.text} ${s.watch}</p>${toilets(s.wc)}${(s.said || []).filter(q => !q[3] || (level >= q[3][0] && level <= q[3][1])).map(q => quote(q[0], q[1], q[2])).join('')}<p class="links"><a href="${dirs(s)}">Directions</a><a href="${s.src}">Source</a></p></article>`; }).join('');
+  $('spots').innerHTML = grouped(mine(), s => { const r = at(s.id, t)?.rating || { level: 'unknown', reasons: ['No forecast'] };
+    return `<article><h3>${s.name}</h3><p><span class="pill ${r.level}">${word(s, r.level)}</span> ${driveText(s)}</p><p>${esc(r.reasons[0])}.</p><p>${s.text} ${s.watch}</p>${toilets(s.wc)}${(s.said || []).filter(q => !q[3] || (level >= q[3][0] && level <= q[3][1])).map(q => quote(q[0], q[1], q[2])).join('')}<p class="links"><a href="${dirs(s)}">Directions</a><a href="${s.src}">Source</a></p></article>`; });
 }
 const card = s => `<article><h3>${s.name}</h3><p>${s.tag}.${s.where || driveText(s) ? ' ' + (s.where ? [s.where, driveText(s).toLowerCase()].filter(Boolean).join(', ') : driveText(s)) + '.' : ''}</p><dl>${s.facts.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>${s.quote ? quote(...s.quote) : ''}<p class="links">${s.tel ? `<a href="tel:${s.tel.replace(/ /g, '')}">${s.tel}</a>` : ''}${s.wa ? `<a href="https://wa.me/${s.wa}">WhatsApp</a>` : ''}${s.at ? `<a href="${dirs(s)}">Directions</a>` : ''}${s.url ? `<a href="${s.url}">Website</a>` : ''}</p></article>`;
 function shops() {
-  $('shops').innerHTML = DATA.shops.map(card).join('');
-  $('leisure').innerHTML = DATA.leisure.map(g => `<h3 class="group">${g.title}</h3><div class="cards">${g.places.map(card).join('')}</div>`).join('');
+  $('shops').innerHTML = grouped(DATA.shops, card);
+  $('leisure').innerHTML = quads(PLACES).map(g => `<h3 class="group">${g.title}</h3><div class="cards">${g.items.map(card).join('')}</div>`).join('');
 }
 let map, layer;
 function pins() {
@@ -191,13 +196,17 @@ if (window.L) {
   map = L.map('map', { scrollWheelZoom: false }).fitBounds([[-20.49, 57.30], [-19.99, 57.81]]);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
   const key = L.control({ position: 'topright' }); key.onAdd = () => { const d = L.DomUtil.create('div'); d.style.cssText = 'background:#fff;color:#062a2b;padding:6px 10px;border-radius:6px;font:14px/1.5 system-ui'; d.id = 'mapkey'; d.textContent = '✓ good · ! care · ~ small · × no · S shop'; return d; }; key.addTo(map);
+  // Quadrant borders and names, under the pins.
+  const C = RULES.CENTRE, out = d => { const a = d * Math.PI / 180; return [C[0] + 90 * Math.cos(a) / 111, C[1] + 90 * Math.sin(a) / 104.3]; };
+  Object.values(RULES.BORDERS).forEach(d => L.polyline([C, out(d)], { color: '#062a2b', weight: 2, opacity: .55, dashArray: '6 6', interactive: false }).addTo(map));
+  Object.entries({ north: [-19.935, 57.6], east: [-20.27, 57.96], south: [-20.565, 57.55], west: [-20.26, 57.24] }).forEach(([k, at]) => L.marker(at, { interactive: false, keyboard: false, zIndexOffset: -1000, icon: L.divIcon({ className: 'quad', html: RULES.QUADS[k], iconSize: [80, 24] }) }).addTo(map));
   layer = L.layerGroup().addTo(map);
   // Toilets show only when zoomed in, so they do not cover the beaches.
   const wc = L.layerGroup(Object.values(DATA.toilets).flatMap(w => w.places.map(([n, a, b]) => L.marker([a, b], { icon: L.divIcon({ className: 'pin wcpin', html: 'WC', iconSize: [30, 24] }), title: `Toilets, ${n}`, alt: `Toilets, ${n}` }).bindPopup(`<b>Toilets</b><br>${n}<br>${w.note}<br><a href="${dirs({ at: [a, b] })}">Directions</a>`))));
   const showWc = () => map.getZoom() >= 12 ? wc.addTo(map) : wc.remove(); map.on('zoomend', showWc); showWc();
  new ResizeObserver(() => map.invalidateSize()).observe($('map'));
 }
-const drawBase = () => { $('base').innerHTML = (live ? '<option value="me">My location</option>' : '') + Object.entries(DATA.bases).map(([k, b]) => `<option value="${k}">${b.name}</option>`).join(''); $('base').value = live ? 'me' : base; };
+const drawBase = () => { $('base').innerHTML = (live ? '<option value="me">My location</option>' : '') + options(Object.entries(DATA.bases).map(([id, b]) => ({ id, ...b }))); $('base').value = live ? 'me' : base; };
 document.querySelectorAll('.checked').forEach(e => { e.textContent = DATA.checked; }); $('tideend').textContent = Object.keys(DATA.tides).at(-1).split('-').reverse().join('.');
 // What the last trip update changed. Nothing shows until there is a change.
 if (DATA.update) {
@@ -206,7 +215,7 @@ if (DATA.update) {
   $('changed').hidden = false; $('changedon').textContent = `Updated ${DATA.update.date}.`;
   $('changes').innerHTML = DATA.update.changes.map(c => `<dt>${esc(c.what)}</dt><dd>${c.new === null ? 'Removed.' : end(c.new || 'No details')}${c.old ? ` Before: ${end(c.old)}` : ''}${web(c.source)}</dd>`).join('');
 } else $('changed').remove();
-$('nearby').innerHTML = DATA.nearby.map(a => `<article><h3>${a.name}</h3><dl>${a.places.map(([k, n, t, p], i) => `<dt>${i && a.places[i - 1][0] === k ? '' : k}</dt><dd>${p ? `<a href="${dirs({ at: p })}">${n}</a>` : `<b>${n}</b>`}${t ? ', ' + t.replace(/\+230 [\d ]+\d/, n => `<a href="tel:${n.replace(/ /g, '')}">${n}</a>`) : ''}</dd>`).join('')}</dl></article>`).join('');
+$('nearby').innerHTML = grouped(DATA.nearby.map(a => ({ ...a, at: a.places.find(p => p[3])[3] })), a => `<article><h3>${a.name}</h3><dl>${a.places.map(([k, n, t, p], i) => `<dt>${i && a.places[i - 1][0] === k ? '' : k}</dt><dd>${p ? `<a href="${dirs({ at: p })}">${n}</a>` : `<b>${n}</b>`}${t ? ', ' + t.replace(/\+230 [\d ]+\d/, n => `<a href="tel:${n.replace(/ /g, '')}">${n}</a>`) : ''}</dd>`).join('')}</dl></article>`);
 $('levels').innerHTML = Object.entries(DATA.levels).map(([k, l]) => `<label title="${l.name}"><input type="radio" name="level" value="${k}" aria-label="${k}, ${l.name}"><span>${k}</span></label>`).join('');
 function setLevel(n) {
   level = n; store.set('mu-level', n); document.querySelector(`#levels [value="${n}"]`).checked = true;
@@ -218,15 +227,15 @@ function setLevel(n) {
   document.body.dataset.mode = mode; document.querySelector(`#modes [value="${mode}"]`).checked = true;
   $('spotstitle').textContent = beachy() ? 'Beaches' : 'Spots for you'; if ($('mapkey')) $('mapkey').textContent = beachy() ? '✓ good · ! care · × not now · • things to do' : '✓ good · ! care · ~ small · × no · S shop';
   rateAll(); spotId = (days.length && windows()[0]?.spot.id) || mine()[0].id;
-  $('spot').innerHTML = mine().map(s => `<option value="${s.id}">${s.name}</option>`).join(''); $('spot').value = spotId;
+  touched = false; $('spot').innerHTML = options(mine()); $('spot').value = spotId;
   if (days.length) render(); else { spots(); pins(); }
 }
 $('modes').onchange = e => { mode = e.target.value; store.set('mu-mode', mode); picked = null; setLevel(level); };
 $('levels').onchange = e => setLevel(+e.target.value);
 setLevel(level);
 drawBase(); shops(); spots(); pins();
-$('spot').onchange = e => { spotId = e.target.value; if (days.length) render(); };
-$('base').onchange = e => { if (e.target.value === 'me') return; base = e.target.value; live = null; store.set('mu-base', base); drawBase(); shops(); spots(); if (days.length) render(); };
+$('spot').onchange = e => { spotId = e.target.value; touched = true; if (days.length) render(); };
+$('base').onchange = e => { if (e.target.value === 'me') return; base = e.target.value; chosen = true; live = null; $('locmsg').textContent = ''; store.set('mu-from', base); drawBase(); shops(); spots(); if (days.length) render(); };
 $('week').onclick = e => { const t = e.target.dataset?.t; if (t) { picked = t === nowHour() ? null : t; render(); } };
 $('backnow').onclick = () => { picked = null; render(); };
 $('refresh').onclick = load;
@@ -242,6 +251,16 @@ $('calendar').onclick = () => {
     `SUMMARY:${txt((beachy() ? 'Beach, ' : 'Surf, ') + best.spot.name)}`, `GEO:${best.spot.at.join(';')}`, `DESCRIPTION:${txt('Check the forecast again before you go. ' + location.origin + location.pathname)}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = `surf-${best.day}.ics`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4);
 };
+// The start is the listed town nearest to you, or Moka without a location. A town chosen by hand stays. The position is not sent anywhere.
+function findStart() {
+  if (chosen || live || refused || !navigator.geolocation) return;
+  navigator.geolocation.getCurrentPosition(p => {
+    const me = [p.coords.latitude, p.coords.longitude]; if (chosen || live || RULES.km(me, [-20.28, 57.55]) > 60) return;
+    const k = RULES.nearest(me, DATA.bases); $('locmsg').textContent = `${DATA.bases[k].name} is the nearest to you.`;
+    if (k === base) return; base = k; drawBase();
+    if (days.length && !touched && !picked) setLevel(level); shops(); spots(); if (days.length) render();
+  }, e => { refused = e.code === 1; }, { timeout: 10000, maximumAge: 6e5 });
+}
 $('locate').onclick = () => {
   if (!navigator.geolocation) return void ($('locmsg').textContent = 'Location is not available in this browser.');
   $('locmsg').textContent = 'Finding your location…';

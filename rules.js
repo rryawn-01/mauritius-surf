@@ -124,6 +124,14 @@ const RULES = (() => {
     const r = v => [Math.min(...v), Math.max(...v)], a = r(waves), b = r(winds);
     return { waves: a, winds: b, close: a[1] - a[0] <= Math.max(0.3, a[1] * 0.25) && b[1] - b[0] <= 12 };
   }
-  return { beach, ms, turns, tideAt, agree, official, gdacs, jtwc, compass, share, periodFactor, surfHeight, rate, windows, km };
+  // Quadrants: bearings from the middle of the island. The borders bend slightly from 45 degrees so that each village stays whole.
+  const CENTRE = [-20.27, 57.55], QUADS = { north: 'North', east: 'East', south: 'South', west: 'West' }, BORDERS = { north: 320, east: 33, south: 125, west: 236 };
+  function quad(p) {
+    if (!p.at) return QUADS[p.quad] ? p.quad : null;
+    const d = (Math.atan2((p.at[1] - CENTRE[1]) * 104.3, (p.at[0] - CENTRE[0]) * 111) * 180 / Math.PI + 360) % 360;
+    return d >= BORDERS.north || d < BORDERS.east ? 'north' : d < BORDERS.south ? 'east' : d < BORDERS.west ? 'south' : 'west';
+  }
+  const nearest = (me, bases) => Object.keys(bases).reduce((a, b) => km(me, bases[b].at) < km(me, bases[a].at) ? b : a);
+  return { CENTRE, QUADS, BORDERS, quad, nearest, beach, ms, turns, tideAt, agree, official, gdacs, jtwc, compass, share, periodFactor, surfHeight, rate, windows, km };
 })();
 if (typeof module !== 'undefined') module.exports = RULES;

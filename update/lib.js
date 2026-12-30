@@ -1,5 +1,5 @@
 // Rules for the trip update. No network and no files here, so everything can be tested.
-const crypto = require('crypto');
+const crypto = require('crypto'), RULES = require('../rules.js');
 // Days before a fact is due again. 0 is every trip.
 const EVERY = { price: 0, hours: 0, link: 0, contact: 180, toilets: 180, review: 180, safety: 180, place: 180, description: 365 };
 const AREAS = { north: 'north', east: 'east coast', south: 'south-west', west: 'west coast', centre: 'centre' };
@@ -80,6 +80,7 @@ function validate({ places, facts, sources }) {
   for (const [k, w] of Object.entries(places.toilets)) { need('toilets', k, 'note'); w.places.forEach(p => need('toilets', k, 'places', p[0], 0)); }
   for (const g of places.nearby) g.places.forEach(p => need('nearby', g.name, 'places', p[1], 2));
   for (const s of [...places.spots, ...places.beaches, ...places.shops, ...places.leisure.flatMap(g => g.places)]) if (s.drive) for (const b in places.bases) if (!Number.isFinite(s.drive[b])) bad.push(`${s.name}: no drive time from ${places.bases[b].name}`);
+  for (const p of [...places.shops, ...places.leisure.flatMap(g => g.places)]) if (!RULES.quad(p)) bad.push(`${p.name}: no position and no quadrant`);
   return bad;
 }
 // "26.12.2026, and 30.12.2026 for the east coast": the oldest check of a price or opening time in each area.

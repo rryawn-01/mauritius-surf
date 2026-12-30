@@ -1,5 +1,5 @@
 // Opens the page without a connection. The network always comes first, so a new release shows at once.
-const NAME = 'mu-surf-12', FILES = ['./', 'style.css?v=12', 'data.js?v=12', 'rules.js?v=12', 'app.js?v=12', 'vendor/leaflet.js', 'vendor/leaflet.css', 'manifest.json', 'icon.svg', 'icon.png'];
+const NAME = 'mu-surf-13', FILES = ['./', 'style.css?v=13', 'data.js?v=13', 'rules.js?v=13', 'app.js?v=13', 'vendor/leaflet.js', 'vendor/leaflet.css', 'manifest.json', 'icon.svg', 'icon.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(NAME).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('mu-surf-') && k !== NAME).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

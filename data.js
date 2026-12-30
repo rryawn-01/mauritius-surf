@@ -282,6 +282,7 @@ const DATA = {
   },
   {
    "name": "Lokal Surf",
+   "quad": "west",
    "where": "Tamarin Bay and Le Morne",
    "tag": "Lessons and guiding with Hugo",
    "facts": [["Prices","On request"]],
@@ -305,6 +306,7 @@ const DATA = {
   },
   {
    "name": "Kitecamp Mauritius",
+   "quad": "south",
    "where": "Le Morne area",
    "tag": "Lessons and rental",
    "facts": [["Boards","EUR 35 a day, EUR 150 a week"],["Lessons","Group EUR 80 for 2 hours, boat not included"]],
@@ -313,6 +315,7 @@ const DATA = {
   },
   {
    "name": "Kitesurf Paradise",
+   "quad": "east",
    "where": "Poste Lafayette and Anse la Raie",
    "tag": "Paddle boards and kitesurfing on the east coast",
    "facts": [
@@ -326,6 +329,7 @@ const DATA = {
   },
   {
    "name": "Aquacity",
+   "quad": "east",
    "where": "Coastal Road, Belle Mare",
    "tag": "Kayaking, parasailing, and water-skiing",
    "facts": [["Prices","Call first. Open about 8h30-16h"]],
@@ -702,6 +706,7 @@ const DATA = {
     },
     {
      "name": "Flacq market",
+     "quad": "east",
      "where": "Centre de Flacq",
      "tag": "Large open-air market",
      "drive": {"flic":55,"port":41,"baie":35,"moka":38,"mare":10},
@@ -710,6 +715,7 @@ const DATA = {
     },
     {
      "name": "Undersea walk",
+     "quad": "east",
      "where": "Belle Mare",
      "tag": "Walk on the lagoon floor with an air helmet",
      "facts": [["Price","From about EUR 35"],["Time","15 to 20 minutes under water"]],
@@ -717,6 +723,7 @@ const DATA = {
     },
     {
      "name": "Horse riding on the beach",
+     "quad": "east",
      "where": "Belle Mare",
      "tag": "One-hour ride",
      "facts": [["Price","From about EUR 74, book ahead"]],
@@ -789,6 +796,7 @@ const DATA = {
    "places": [
     {
      "name": "Moon Bar'k",
+     "quad": "west",
      "tag": "Bar on a catamaran in the Black River lagoon",
      "facts": [["Sunset","Daily 17h-18h45"],["Dinner","Daily from 19h15"],["Booking","WhatsApp, Rs 500 deposit"]],
      "quote": ["What a hidden gem, what a unique experience!","Ro S., Google review, on the bar's website"],
@@ -815,6 +823,7 @@ const DATA = {
     },
     {
      "name": "Île aux Bénitiers by catamaran",
+     "quad": "west",
      "tag": "Day cruise from Black River with lunch and snorkelling",
      "facts": [["Price","EUR 78 each, EUR 38 for children aged 3 to 12"],["Time","7 to 8 hours, book a day ahead"]],
      "url": "https://www.sejour-maurice.com/en/activity/catamaran-cruise-to-ile-aux-benitiers/"
