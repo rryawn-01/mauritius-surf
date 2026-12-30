@@ -1,0 +1,1442 @@
+[
+ {
+  "path": ["spots","tamarin","text"],
+  "kind": "description",
+  "area": "west",
+  "source": "https://surf-mauritius.com/surf-spots-in-mauritius/",
+  "as_of": "2026-12-26"
+ },
+ {
+  "path": ["spots","tamarin","watch"],
+  "kind": "safety",
+  "area": "west",
+  "source": "https://surf-mauritius.com/surf-spots-in-mauritius/",
+  "as_of": "2026-12-26"
+ },
+ {"path":["spots","tamarin","src"],"kind":"link","area":"west","source":"https://surf-mauritius.com/surf-spots-in-mauritius/","as_of":"2026-12-26"},
+ {
+  "path": ["spots","tamarin","said",0,0],
+  "kind": "review",
+  "area": "west",
+  "source": "https://evanquarnstrom.com/2023/05/27/the-irony-of-surfing-at-tamarin-bay/",
+  "as_of": "2026-12-26",
+  "on_page": true
+ },
+ {
+  "path": ["spots","tamarin","said",1,0],
+  "kind": "review",
+  "area": "west",
+  "source": "https://evanquarnstrom.com/2023/05/27/the-irony-of-surfing-at-tamarin-bay/",
+  "as_of": "2026-12-26",
+  "on_page": true
+ },
+ {
+  "path": ["spots","tamarin","said",2,0],
+  "kind": "review",
+  "area": "west",
+  "source": "https://surfd.com/travel/surfing-in-mauritius-and-the-myth-of-santosha",
+  "as_of": "2026-12-26",
+  "on_page": true
+ },
+ {
+  "path": ["spots","smallreef","text"],
+  "kind": "description",
+  "area": "south",
+  "source": "https://surf-mauritius.com/surf-spots-in-mauritius/",
+  "as_of": "2026-12-26"
+ },
+ {
+  "path": ["spots","smallreef","watch"],
+  "kind": "safety",
+  "area": "south",
+  "source": "https://surf-mauritius.com/surf-spots-in-mauritius/",
+  "as_of": "2026-12-26"
+ },
+ {"path":["spots","smallreef","src"],"kind":"link","area":"south","source":"https://surf-mauritius.com/surf-spots-in-mauritius/","as_of":"2026-12-26"},
+ {
+  "path": ["spots","smallreef","said",0,0],
+  "kind": "review",
+  "area": "south",
+  "source": "https://www.iksurfmag.com/travel-guides/africa/mauritius/le-morne/",
+  "as_of": "2026-12-26",
+  "on_page": true
+ },
+ {
+  "path": ["spots","smallreef","said",1,0],
+  "kind": "review",
+  "area": "south",
+  "source": "https://surfd.com/travel/surfing-in-mauritius-and-the-myth-of-santosha",
+  "as_of": "2026-12-26",
+  "on_page": true
+ },
+ {
+  "path": ["spots","patin","text"],
+  "kind": "description",
+  "area": "south",
+  "source": "https://surf-mauritius.com/surf-spots-in-mauritius/",
+  "as_of": "2026-12-26"
+ },
+ {"path":["spots","patin","watch"],"kind":"safety","area":"south","source":"https://surf-mauritius.com/surf-spots-in-mauritius/","as_of":"2026-12-26"},
+ {"path":["spots","patin","src"],"kind":"link","area":"south","source":"https://surf-mauritius.com/surf-spots-in-mauritius/","as_of":"2026-12-26"},
+ {
+  "path": ["spots","blackstone","text"],
+  "kind": "description",
+  "area": "west",
+  "source": "https://surf-mauritius.com/surf-spots-in-mauritius/",
+  "as_of": "2026-12-26"
+ },
+ {
+  "path": ["spots","blackstone","watch"],
+  "kind": "safety",
+  "area": "west",
+  "source": "https://surf-mauritius.com/surf-spots-in-mauritius/",
+  "as_of": "2026-12-26"
+ },
+ {"path":["spots","blackstone","src"],"kind":"link","area":"west","source":"https://surf-mauritius.com/surf-spots-in-mauritius/","as_of":"2026-12-26"},
+ {
+  "path": ["spots","manawa","text"],
+  "kind": "description",
+  "area": "south",
+  "source": "https://surf-mauritius.com/surf-spots-in-mauritius/",
+  "as_of": "2026-12-26"
+ },
+ {
+  "path": ["spots","manawa","watch"],
+  "kind": "safety",
+  "area": "south",
+  "source": "https://surf-mauritius.com/surf-spots-in-mauritius/",
+  "as_of": "2026-12-26"
+ },
+ {"path":["spots","manawa","src"],"kind":"link","area":"south","source":"https://surf-mauritius.com/surf-spots-in-mauritius/","as_of":"2026-12-26"},
+ {
+  "path": ["spots","manawa","said",0,0],
+  "kind": "review",
+  "area": "south",
+  "source": "https://www.iksurfmag.com/travel-guides/africa/mauritius/le-morne/",
+  "as_of": "2026-12-26",
+  "on_page": true
+ },
+ {
+  "path": ["spots","oneeye","text"],
+  "kind": "description",
+  "area": "south",
+  "source": "https://www.flyedelweiss.com/ch/en/destinations/tips/surf/mauritius.html",
+  "as_of": "2026-12-26"
+ },
+ {
+  "path": ["spots","oneeye","watch"],
+  "kind": "safety",
+  "area": "south",
+  "source": "https://www.flyedelweiss.com/ch/en/destinations/tips/surf/mauritius.html",
+  "as_of": "2026-12-26"
+ },
+ {
+  "path": ["spots","oneeye","src"],
+  "kind": "link",
+  "area": "south",
+  "source": "https://www.flyedelweiss.com/ch/en/destinations/tips/surf/mauritius.html",
+  "as_of": "2026-12-26"
+ },
+ {
+  "path": ["spots","oneeye","said",0,0],
+  "kind": "review",
+  "area": "south",
+  "source": "https://www.kiteinmoris.com/en/blog_pages/one-eye-le-morne-spot-de-vagues-mythique-a-maurice",
+  "as_of": "2026-12-26",
+  "on_page": true
+ },
+ {
+  "path": ["spots","oneeye","said",1,0],
+  "kind": "review",
+  "area": "south",
+  "source": "https://www.iksurfmag.com/travel-guides/africa/mauritius/le-morne/",
+  "as_of": "2026-12-26",
+  "on_page": true
+ },
+ {"path":["spots","flicflac","text"],"kind":"description","area":"west","source":null,"as_of":"2026-12-26"},
+ {"path":["spots","flicflac","watch"],"kind":"safety","area":"west","source":null,"as_of":"2026-12-26"},
+ {"path":["spots","choisy","text"],"kind":"description","area":"north","source":null,"as_of":"2026-12-26"},
+ {"path":["spots","choisy","watch"],"kind":"safety","area":"north","source":null,"as_of":"2026-12-26"},
+ {
+  "path": ["spots","bellemare","text"],
+  "kind": "description",
+  "area": "east",
+  "source": "https://mauritiusmaps.com/en/place/belle-mare",
+  "as_of": "2026-12-30"
+ },
+ {"path":["spots","bellemare","watch"],"kind":"safety","area":"east","source":"https://mauritiusmaps.com/en/place/belle-mare","as_of":"2026-12-30"},
+ {"path":["spots","bellemare","src"],"kind":"link","area":"east","source":"https://mauritiusmaps.com/en/place/belle-mare","as_of":"2026-12-30"},
+ {
+  "path": ["spots","palmar","text"],
+  "kind": "description",
+  "area": "east",
+  "source": "https://unwindmauritius.com/experience-mauritius/beaches/palmar-beach/",
+  "as_of": "2026-12-30"
+ },
+ {
+  "path": ["spots","palmar","watch"],
+  "kind": "safety",
+  "area": "east",
+  "source": "https://unwindmauritius.com/experience-mauritius/beaches/palmar-beach/",
+  "as_of": "2026-12-30"
+ },
+ {
+  "path": ["spots","palmar","src"],
+  "kind": "link",
+  "area": "east",
+  "source": "https://unwindmauritius.com/experience-mauritius/beaches/palmar-beach/",
+  "as_of": "2026-12-30"
+ },
+ {
+  "path": ["beaches","b-noires","text"],
+  "kind": "description",
+  "area": "east",
+  "source": "https://mauritiusmaps.com/en/place/roches-noires",
+  "as_of": "2026-12-30"
+ },
+ {
+  "path": ["beaches","b-noires","watch"],
+  "kind": "safety",
+  "area": "east",
+  "source": "https://mauritiusmaps.com/en/place/roches-noires",
+  "as_of": "2026-12-30"
+ },
+ {"path":["beaches","b-noires","src"],"kind":"link","area":"east","source":"https://mauritiusmaps.com/en/place/roches-noires","as_of":"2026-12-30"},
+ {
+  "path": ["beaches","b-lafayette","text"],
+  "kind": "description",
+  "area": "east",
+  "source": "https://unwindmauritius.com/experience-mauritius/beaches/poste-lafayette-beach/",
+  "as_of": "2026-12-30"
+ },
+ {
+  "path": ["beaches","b-lafayette","watch"],
+  "kind": "safety",
+  "area": "east",
+  "source": "https://unwindmauritius.com/experience-mauritius/beaches/poste-lafayette-beach/",
+  "as_of": "2026-12-30"
+ },
+ {
+  "path": ["beaches","b-lafayette","src"],
+  "kind": "link",
+  "area": "east",
+  "source": "https://unwindmauritius.com/experience-mauritius/beaches/poste-lafayette-beach/",
+  "as_of": "2026-12-30"
+ },
+ {
+  "path": ["beaches","b-lafayette","said",0,0],
+  "kind": "review",
+  "area": "east",
+  "source": "https://airial.travel/attractions/mauritius/poste-lafayette-beach-86C7FWYT",
+  "as_of": "2026-12-30",
+  "on_page": true
+ },
+ {
+  "path": ["beaches","b-brasdeau","text"],
+  "kind": "description",
+  "area": "east",
+  "source": "https://unwindmauritius.com/experience-mauritius/beaches/bras-deau-beach/",
+  "as_of": "2026-12-30"
+ },
+ {
+  "path": ["beaches","b-brasdeau","watch"],
+  "kind": "safety",
+  "area": "east",
+  "source": "https://unwindmauritius.com/experience-mauritius/beaches/bras-deau-beach/",
+  "as_of": "2026-12-30"
+ },
+ {
+  "path": ["beaches","b-brasdeau","src"],
+  "kind": "link",
+  "area": "east",
+  "source": "https://unwindmauritius.com/experience-mauritius/beaches/bras-deau-beach/",
+  "as_of": "2026-12-30"
+ },
+ {
+  "path": ["beaches","b-bellemare","text"],
+  "kind": "description",
+  "area": "east",
+  "source": "https://mauritiusmaps.com/en/place/belle-mare",
+  "as_of": "2026-12-30"
+ },
+ {
+  "path": ["beaches","b-bellemare","watch"],
+  "kind": "safety",
+  "area": "east",
+  "source": "https://mauritiusmaps.com/en/place/belle-mare",
+  "as_of": "2026-12-30"
+ },
+ {"path":["beaches","b-bellemare","src"],"kind":"link","area":"east","source":"https://mauritiusmaps.com/en/place/belle-mare","as_of":"2026-12-30"},
+ {
+  "path": ["beaches","b-bellemare","said",0,0],
+  "kind": "review",
+  "area": "east",
+  "source": "https://wanderlog.com/place/details/1229195/belle-mare-public-beach",
+  "as_of": "2026-12-30",
+  "on_page": true
+ },
+ {
+  "path": ["beaches","b-bellemare","said",1,0],
+  "kind": "review",
+  "area": "east",
+  "source": "https://wanderlog.com/place/details/1229195/belle-mare-public-beach",
+  "as_of": "2026-12-30",
+  "on_page": true
+ },
+ {
+  "path": ["beaches","b-palmar","text"],
+  "kind": "description",
+  "area": "east",
+  "source": "https://unwindmauritius.com/experience-mauritius/beaches/palmar-beach/",
+  "as_of": "2026-12-30"
+ },
+ {
+  "path": ["beaches","b-palmar","watch"],
+  "kind": "safety",
+  "area": "east",
+  "source": "https://unwindmauritius.com/experience-mauritius/beaches/palmar-beach/",
+  "as_of": "2026-12-30"
+ },
+ {
+  "path": ["beaches","b-palmar","src"],
+  "kind": "link",
+  "area": "east",
+  "source": "https://unwindmauritius.com/experience-mauritius/beaches/palmar-beach/",
+  "as_of": "2026-12-30"
+ },
+ {
+  "path": ["beaches","b-palmar","said",0,0],
+  "kind": "review",
+  "area": "east",
+  "source": "https://wanderlog.com/place/details/33730/palmar-public-beach",
+  "as_of": "2026-12-30",
+  "on_page": true
+ },
+ {
+  "path": ["beaches","b-trou","text"],
+  "kind": "description",
+  "area": "east",
+  "source": "https://www.vialala.com/en/blog/que-faire-a-trou-d-eau-douce",
+  "as_of": "2026-12-30"
+ },
+ {
+  "path": ["beaches","b-trou","watch"],
+  "kind": "safety",
+  "area": "east",
+  "source": "https://www.vialala.com/en/blog/que-faire-a-trou-d-eau-douce",
+  "as_of": "2026-12-30"
+ },
+ {
+  "path": ["beaches","b-trou","src"],
+  "kind": "link",
+  "area": "east",
+  "source": "https://www.vialala.com/en/blog/que-faire-a-trou-d-eau-douce",
+  "as_of": "2026-12-30"
+ },
+ {
+  "path": ["beaches","b-cerfs","text"],
+  "kind": "description",
+  "area": "east",
+  "source": "https://mauritiusmaps.com/en/place/ile-aux-cerfs",
+  "as_of": "2026-12-30"
+ },
+ {"path":["beaches","b-cerfs","watch"],"kind":"safety","area":"east","source":"https://mauritiusmaps.com/en/place/ile-aux-cerfs","as_of":"2026-12-30"},
+ {"path":["beaches","b-cerfs","src"],"kind":"link","area":"east","source":"https://mauritiusmaps.com/en/place/ile-aux-cerfs","as_of":"2026-12-30"},
+ {
+  "path": ["beaches","b-choisy","text"],
+  "kind": "description",
+  "area": "north",
+  "source": "https://bellemaretours.com/blog/best-beaches-in-mauritius",
+  "as_of": "2026-12-26"
+ },
+ {
+  "path": ["beaches","b-choisy","watch"],
+  "kind": "safety",
+  "area": "north",
+  "source": "https://bellemaretours.com/blog/best-beaches-in-mauritius",
+  "as_of": "2026-12-26"
+ },
+ {
+  "path": ["beaches","b-choisy","src"],
+  "kind": "link",
+  "area": "north",
+  "source": "https://bellemaretours.com/blog/best-beaches-in-mauritius",
+  "as_of": "2026-12-26"
+ },
+ {
+  "path": ["beaches","b-biches","text"],
+  "kind": "description",
+  "area": "north",
+  "source": "https://bellemaretours.com/blog/best-beaches-in-mauritius",
+  "as_of": "2026-12-26"
+ },
+ {
+  "path": ["beaches","b-biches","watch"],
+  "kind": "safety",
+  "area": "north",
+  "source": "https://bellemaretours.com/blog/best-beaches-in-mauritius",
+  "as_of": "2026-12-26"
+ },
+ {
+  "path": ["beaches","b-biches","src"],
+  "kind": "link",
+  "area": "north",
+  "source": "https://bellemaretours.com/blog/best-beaches-in-mauritius",
+  "as_of": "2026-12-26"
+ },
+ {
+  "path": ["beaches","b-sables","text"],
+  "kind": "description",
+  "area": "west",
+  "source": "https://www.worldbeachguide.com/mauritius/pointe-aux-sables.htm",
+  "as_of": "2026-12-26"
+ },
+ {
+  "path": ["beaches","b-sables","watch"],
+  "kind": "safety",
+  "area": "west",
+  "source": "https://www.worldbeachguide.com/mauritius/pointe-aux-sables.htm",
+  "as_of": "2026-12-26"
+ },
+ {
+  "path": ["beaches","b-sables","src"],
+  "kind": "link",
+  "area": "west",
+  "source": "https://www.worldbeachguide.com/mauritius/pointe-aux-sables.htm",
+  "as_of": "2026-12-26"
+ },
+ {
+  "path": ["beaches","b-albion","text"],
+  "kind": "description",
+  "area": "west",
+  "source": "https://www.airial.travel/attractions/mauritius/albion/albion-public-beach-S8eHqNuM",
+  "as_of": "2026-12-26"
+ },
+ {
+  "path": ["beaches","b-albion","watch"],
+  "kind": "safety",
+  "area": "west",
+  "source": "https://www.airial.travel/attractions/mauritius/albion/albion-public-beach-S8eHqNuM",
+  "as_of": "2026-12-26"
+ },
+ {
+  "path": ["beaches","b-albion","src"],
+  "kind": "link",
+  "area": "west",
+  "source": "https://www.airial.travel/attractions/mauritius/albion/albion-public-beach-S8eHqNuM",
+  "as_of": "2026-12-26"
+ },
+ {
+  "path": ["beaches","b-albion","said",0,0],
+  "kind": "review",
+  "area": "west",
+  "source": "https://www.airial.travel/attractions/mauritius/albion/albion-public-beach-S8eHqNuM",
+  "as_of": "2026-12-26",
+  "on_page": true
+ },
+ {
+  "path": ["beaches","b-flic","text"],
+  "kind": "description",
+  "area": "west",
+  "source": "https://beachverdict.com/guides/best-beaches-in-mauritius",
+  "as_of": "2026-12-26"
+ },
+ {
+  "path": ["beaches","b-flic","watch"],
+  "kind": "safety",
+  "area": "west",
+  "source": "https://beachverdict.com/guides/best-beaches-in-mauritius",
+  "as_of": "2026-12-26"
+ },
+ {
+  "path": ["beaches","b-flic","src"],
+  "kind": "link",
+  "area": "west",
+  "source": "https://beachverdict.com/guides/best-beaches-in-mauritius",
+  "as_of": "2026-12-26"
+ },
+ {
+  "path": ["beaches","b-wolmar","text"],
+  "kind": "description",
+  "area": "west",
+  "source": "https://wanderlog.com/place/details/2224788/wolmar-public-beach",
+  "as_of": "2026-12-26"
+ },
+ {
+  "path": ["beaches","b-wolmar","watch"],
+  "kind": "safety",
+  "area": "west",
+  "source": "https://wanderlog.com/place/details/2224788/wolmar-public-beach",
+  "as_of": "2026-12-26"
+ },
+ {
+  "path": ["beaches","b-wolmar","src"],
+  "kind": "link",
+  "area": "west",
+  "source": "https://wanderlog.com/place/details/2224788/wolmar-public-beach",
+  "as_of": "2026-12-26"
+ },
+ {
+  "path": ["beaches","b-wolmar","said",0,0],
+  "kind": "review",
+  "area": "west",
+  "source": "https://wanderlog.com/place/details/2224788/wolmar-public-beach",
+  "as_of": "2026-12-26",
+  "on_page": true
+ },
+ {
+  "path": ["beaches","b-wolmar","said",1,0],
+  "kind": "review",
+  "area": "west",
+  "source": "https://wanderlog.com/place/details/2224788/wolmar-public-beach",
+  "as_of": "2026-12-26",
+  "on_page": true
+ },
+ {
+  "path": ["beaches","b-tamarin","text"],
+  "kind": "description",
+  "area": "west",
+  "source": "https://wanderlog.com/place/details/33725/tamarin-public-beach",
+  "as_of": "2026-12-26"
+ },
+ {
+  "path": ["beaches","b-tamarin","watch"],
+  "kind": "safety",
+  "area": "west",
+  "source": "https://wanderlog.com/place/details/33725/tamarin-public-beach",
+  "as_of": "2026-12-26"
+ },
+ {
+  "path": ["beaches","b-tamarin","src"],
+  "kind": "link",
+  "area": "west",
+  "source": "https://wanderlog.com/place/details/33725/tamarin-public-beach",
+  "as_of": "2026-12-26"
+ },
+ {
+  "path": ["beaches","b-tamarin","said",0,0],
+  "kind": "review",
+  "area": "west",
+  "source": "https://wanderlog.com/place/details/33725/tamarin-public-beach",
+  "as_of": "2026-12-26",
+  "on_page": true
+ },
+ {
+  "path": ["beaches","b-preneuse","text"],
+  "kind": "description",
+  "area": "west",
+  "source": "https://wanderlog.com/list/geoCategory/1593967/top-things-to-do-and-attractions-in-riviere-noire",
+  "as_of": "2026-12-26"
+ },
+ {
+  "path": ["beaches","b-preneuse","watch"],
+  "kind": "safety",
+  "area": "west",
+  "source": "https://wanderlog.com/list/geoCategory/1593967/top-things-to-do-and-attractions-in-riviere-noire",
+  "as_of": "2026-12-26"
+ },
+ {
+  "path": ["beaches","b-preneuse","src"],
+  "kind": "link",
+  "area": "west",
+  "source": "https://wanderlog.com/list/geoCategory/1593967/top-things-to-do-and-attractions-in-riviere-noire",
+  "as_of": "2026-12-26"
+ },
+ {
+  "path": ["beaches","b-preneuse","said",0,0],
+  "kind": "review",
+  "area": "west",
+  "source": "https://wanderlog.com/list/geoCategory/1593967/top-things-to-do-and-attractions-in-riviere-noire",
+  "as_of": "2026-12-26",
+  "on_page": true
+ },
+ {
+  "path": ["beaches","b-preneuse","said",1,0],
+  "kind": "review",
+  "area": "west",
+  "source": "https://wanderlog.com/list/geoCategory/1593967/top-things-to-do-and-attractions-in-riviere-noire",
+  "as_of": "2026-12-26",
+  "on_page": true
+ },
+ {
+  "path": ["beaches","b-morne","text"],
+  "kind": "description",
+  "area": "south",
+  "source": "https://wanderlog.com/list/geoCategory/1593967/top-things-to-do-and-attractions-in-riviere-noire",
+  "as_of": "2026-12-26"
+ },
+ {
+  "path": ["beaches","b-morne","watch"],
+  "kind": "safety",
+  "area": "south",
+  "source": "https://wanderlog.com/list/geoCategory/1593967/top-things-to-do-and-attractions-in-riviere-noire",
+  "as_of": "2026-12-26"
+ },
+ {
+  "path": ["beaches","b-morne","src"],
+  "kind": "link",
+  "area": "south",
+  "source": "https://wanderlog.com/list/geoCategory/1593967/top-things-to-do-and-attractions-in-riviere-noire",
+  "as_of": "2026-12-26"
+ },
+ {
+  "path": ["beaches","b-morne","said",0,0],
+  "kind": "review",
+  "area": "south",
+  "source": "https://wanderlog.com/list/geoCategory/1593967/top-things-to-do-and-attractions-in-riviere-noire",
+  "as_of": "2026-12-26",
+  "on_page": true
+ },
+ {"path":["beaches","b-prairie","text"],"kind":"description","area":"south","source":"https://explora.mu/photos-hd/la-prairie","as_of":"2026-12-26"},
+ {"path":["beaches","b-prairie","watch"],"kind":"safety","area":"south","source":"https://explora.mu/photos-hd/la-prairie","as_of":"2026-12-26"},
+ {"path":["beaches","b-prairie","src"],"kind":"link","area":"south","source":"https://explora.mu/photos-hd/la-prairie","as_of":"2026-12-26"},
+ {
+  "path": ["shops","Tamarin Bay Surf School","tag"],
+  "kind": "description",
+  "area": "west",
+  "source": "https://surf-mauritius.com/rent-a-surf/",
+  "as_of": "2026-12-26"
+ },
+ {
+  "path": ["shops","Tamarin Bay Surf School","facts","Boards",1],
+  "kind": "price",
+  "area": "west",
+  "source": "https://surf-mauritius.com/rent-a-surf/",
+  "as_of": "2026-12-26",
+  "on_page": true
+ },
+ {
+  "path": ["shops","Tamarin Bay Surf School","facts","Wetsuits",1],
+  "kind": "price",
+  "area": "west",
+  "source": "https://surf-mauritius.com/rent-a-surf/",
+  "as_of": "2026-12-26"
+ },
+ {
+  "path": ["shops","Tamarin Bay Surf School","facts","Lessons",1],
+  "kind": "price",
+  "area": "west",
+  "source": "https://surf-mauritius.com/rent-a-surf/",
+  "as_of": "2026-12-26",
+  "on_page": false
+ },
+ {
+  "path": ["shops","Tamarin Bay Surf School","facts","Deposit",1],
+  "kind": "price",
+  "area": "west",
+  "source": "https://surf-mauritius.com/rent-a-surf/",
+  "as_of": "2026-12-26",
+  "on_page": true
+ },
+ {
+  "path": ["shops","Tamarin Bay Surf School","facts","Open",1],
+  "kind": "hours",
+  "area": "west",
+  "source": "https://surf-mauritius.com/rent-a-surf/",
+  "as_of": "2026-12-26",
+  "on_page": true
+ },
+ {
+  "path": ["shops","Tamarin Bay Surf School","tel"],
+  "kind": "contact",
+  "area": "west",
+  "source": "https://surf-mauritius.com/rent-a-surf/",
+  "as_of": "2026-12-26",
+  "on_page": true
+ },
+ {
+  "path": ["shops","Tamarin Bay Surf School","url"],
+  "kind": "link",
+  "area": "west",
+  "source": "https://surf-mauritius.com/rent-a-surf/",
+  "as_of": "2026-12-26"
+ },
+ {
+  "path": ["shops","Tamarin Bay Surf School","quote",0],
+  "kind": "review",
+  "area": "west",
+  "source": "https://surf-mauritius.com/rent-a-surf/",
+  "as_of": "2026-12-26",
+  "on_page": false
+ },
+ {"path":["shops","Tou Korek","tag"],"kind":"description","area":"south","source":"http://www.kitesurf.mu/","as_of":"2026-12-26"},
+ {"path":["shops","Tou Korek","facts","Stock",1],"kind":"description","area":"south","source":"http://www.kitesurf.mu/","as_of":"2026-12-26"},
+ {"path":["shops","Tou Korek","facts","Also",1],"kind":"description","area":"south","source":"http://www.kitesurf.mu/","as_of":"2026-12-26"},
+ {"path":["shops","Tou Korek","facts","Open",1],"kind":"hours","area":"south","source":"http://www.kitesurf.mu/","as_of":"2026-12-26"},
+ {"path":["shops","Tou Korek","facts","Or call",1],"kind":"contact","area":"south","source":"http://www.kitesurf.mu/","as_of":"2026-12-26"},
+ {"path":["shops","Tou Korek","tel"],"kind":"contact","area":"south","source":"http://www.kitesurf.mu/","as_of":"2026-12-26"},
+ {"path":["shops","Tou Korek","url"],"kind":"link","area":"south","source":"http://www.kitesurf.mu/","as_of":"2026-12-26"},
+ {"path":["shops","Tou Korek","quote",0],"kind":"review","area":"south","source":null,"as_of":"2026-12-26"},
+ {"path":["shops","Lokal Surf","tag"],"kind":"description","area":"west","source":"https://www.lokalsurf.com/","as_of":"2026-12-26"},
+ {"path":["shops","Lokal Surf","facts","Prices",1],"kind":"price","area":"west","source":"https://www.lokalsurf.com/","as_of":"2026-12-26"},
+ {"path":["shops","Lokal Surf","tel"],"kind":"contact","area":"west","source":"https://www.lokalsurf.com/","as_of":"2026-12-26","on_page":true},
+ {"path":["shops","Lokal Surf","url"],"kind":"link","area":"west","source":"https://www.lokalsurf.com/","as_of":"2026-12-26"},
+ {"path":["shops","Lokal Surf","quote",0],"kind":"review","area":"west","source":"https://www.lokalsurf.com/","as_of":"2026-12-26","on_page":true},
+ {"path":["shops","Pryde Club","tag"],"kind":"description","area":"south","source":"https://prydeclub.com/school/surfing/","as_of":"2026-12-26"},
+ {
+  "path": ["shops","Pryde Club","facts","Lessons",1],
+  "kind": "price",
+  "area": "south",
+  "source": "https://prydeclub.com/school/surfing/",
+  "as_of": "2026-12-26"
+ },
+ {
+  "path": ["shops","Pryde Club","facts","Boat only",1],
+  "kind": "price",
+  "area": "south",
+  "source": "https://prydeclub.com/school/surfing/",
+  "as_of": "2026-12-26"
+ },
+ {"path":["shops","Pryde Club","tel"],"kind":"contact","area":"south","source":"https://prydeclub.com/school/surfing/","as_of":"2026-12-26"},
+ {"path":["shops","Pryde Club","url"],"kind":"link","area":"south","source":"https://prydeclub.com/school/surfing/","as_of":"2026-12-26"},
+ {
+  "path": ["shops","Kitecamp Mauritius","tag"],
+  "kind": "description",
+  "area": "south",
+  "source": "http://kitecampmauritius.com/surf_school/",
+  "as_of": "2026-12-26"
+ },
+ {
+  "path": ["shops","Kitecamp Mauritius","facts","Boards",1],
+  "kind": "price",
+  "area": "south",
+  "source": "http://kitecampmauritius.com/surf_school/",
+  "as_of": "2026-12-26",
+  "on_page": true
+ },
+ {
+  "path": ["shops","Kitecamp Mauritius","facts","Lessons",1],
+  "kind": "price",
+  "area": "south",
+  "source": "http://kitecampmauritius.com/surf_school/",
+  "as_of": "2026-12-26",
+  "on_page": true
+ },
+ {
+  "path": ["shops","Kitecamp Mauritius","tel"],
+  "kind": "contact",
+  "area": "south",
+  "source": "http://kitecampmauritius.com/surf_school/",
+  "as_of": "2026-12-26",
+  "on_page": true
+ },
+ {"path":["shops","Kitecamp Mauritius","url"],"kind":"link","area":"south","source":"http://kitecampmauritius.com/surf_school/","as_of":"2026-12-26"},
+ {
+  "path": ["shops","Kitesurf Paradise","tag"],
+  "kind": "description",
+  "area": "east",
+  "source": "https://www.kiteschool-mauritius.com/index.php/en/tarifs",
+  "as_of": "2026-12-30"
+ },
+ {
+  "path": ["shops","Kitesurf Paradise","facts","Paddle board",1],
+  "kind": "price",
+  "area": "east",
+  "source": "https://www.kiteschool-mauritius.com/index.php/en/tarifs",
+  "as_of": "2026-12-30",
+  "on_page": true
+ },
+ {
+  "path": ["shops","Kitesurf Paradise","facts","Delivery",1],
+  "kind": "price",
+  "area": "east",
+  "source": "https://www.kiteschool-mauritius.com/index.php/en/tarifs",
+  "as_of": "2026-12-30",
+  "on_page": true
+ },
+ {
+  "path": ["shops","Kitesurf Paradise","facts","Lessons",1],
+  "kind": "price",
+  "area": "east",
+  "source": "https://www.kiteschool-mauritius.com/index.php/en/tarifs",
+  "as_of": "2026-12-30",
+  "on_page": true
+ },
+ {
+  "path": ["shops","Kitesurf Paradise","facts","Deposit",1],
+  "kind": "price",
+  "area": "east",
+  "source": "https://www.kiteschool-mauritius.com/index.php/en/tarifs",
+  "as_of": "2026-12-30"
+ },
+ {
+  "path": ["shops","Kitesurf Paradise","tel"],
+  "kind": "contact",
+  "area": "east",
+  "source": "https://www.kiteschool-mauritius.com/index.php/en/tarifs",
+  "as_of": "2026-12-30",
+  "on_page": false
+ },
+ {
+  "path": ["shops","Kitesurf Paradise","url"],
+  "kind": "link",
+  "area": "east",
+  "source": "https://www.kiteschool-mauritius.com/index.php/en/tarifs",
+  "as_of": "2026-12-30"
+ },
+ {"path":["shops","Aquacity","tag"],"kind":"description","area":"east","source":"https://aquacitymauritius.com/","as_of":"2026-12-30"},
+ {"path":["shops","Aquacity","facts","Prices",1],"kind":"price","area":"east","source":"https://aquacitymauritius.com/","as_of":"2026-12-30"},
+ {"path":["shops","Aquacity","tel"],"kind":"contact","area":"east","source":"https://aquacitymauritius.com/","as_of":"2026-12-30"},
+ {"path":["shops","Aquacity","url"],"kind":"link","area":"east","source":"https://aquacitymauritius.com/","as_of":"2026-12-30"},
+ {
+  "path": ["shops","Decathlon Bagatelle","tag"],
+  "kind": "description",
+  "area": "centre",
+  "source": "https://www.decathlon.mu/search?q=surf",
+  "as_of": "2026-12-26"
+ },
+ {"path":["shops","Decathlon Bagatelle","url"],"kind":"link","area":"centre","source":"https://www.decathlon.mu/search?q=surf","as_of":"2026-12-26"},
+ {
+  "path": ["shops","Decathlon Beau Plan","tag"],
+  "kind": "description",
+  "area": "centre",
+  "source": "https://www.decathlon.mu/search?q=surf",
+  "as_of": "2026-12-26"
+ },
+ {"path":["shops","Decathlon Beau Plan","url"],"kind":"link","area":"centre","source":"https://www.decathlon.mu/search?q=surf","as_of":"2026-12-26"},
+ {
+  "path": ["shops","Billabong","tag"],
+  "kind": "description",
+  "area": "west",
+  "source": "https://www.exoticgroup.mu/fashion-retail/billabong",
+  "as_of": "2026-12-26"
+ },
+ {"path":["shops","Billabong","url"],"kind":"link","area":"west","source":"https://www.exoticgroup.mu/fashion-retail/billabong","as_of":"2026-12-26"},
+ {
+  "path": ["shops","Quiksilver","tag"],
+  "kind": "description",
+  "area": "north",
+  "source": "https://www.exoticgroup.mu/fashion-retail/quiksilver",
+  "as_of": "2026-12-26"
+ },
+ {
+  "path": ["shops","Quiksilver","url"],
+  "kind": "link",
+  "area": "north",
+  "source": "https://www.exoticgroup.mu/fashion-retail/quiksilver",
+  "as_of": "2026-12-26"
+ },
+ {
+  "path": ["leisure","East coast, near Belle Mare","places","Boat to Île aux Cerfs","tag"],
+  "kind": "description",
+  "area": "east",
+  "source": "https://mauritiusmaps.com/en/place/ile-aux-cerfs",
+  "as_of": "2026-12-30"
+ },
+ {
+  "path": ["leisure","East coast, near Belle Mare","places","Boat to Île aux Cerfs","facts","Price",1],
+  "kind": "price",
+  "area": "east",
+  "source": "https://mauritiusmaps.com/en/place/ile-aux-cerfs",
+  "as_of": "2026-12-30",
+  "on_page": true
+ },
+ {
+  "path": ["leisure","East coast, near Belle Mare","places","Boat to Île aux Cerfs","facts","First boat",1],
+  "kind": "hours",
+  "area": "east",
+  "source": "https://mauritiusmaps.com/en/place/ile-aux-cerfs",
+  "as_of": "2026-12-30",
+  "on_page": true
+ },
+ {
+  "path": ["leisure","East coast, near Belle Mare","places","Boat to Île aux Cerfs","facts","Last boat back",1],
+  "kind": "hours",
+  "area": "east",
+  "source": "https://mauritiusmaps.com/en/place/ile-aux-cerfs",
+  "as_of": "2026-12-30",
+  "on_page": false
+ },
+ {
+  "path": ["leisure","East coast, near Belle Mare","places","Boat to Île aux Cerfs","facts","Waterfall",1],
+  "kind": "description",
+  "area": "east",
+  "source": "https://mauritiusmaps.com/en/place/ile-aux-cerfs",
+  "as_of": "2026-12-30"
+ },
+ {
+  "path": ["leisure","East coast, near Belle Mare","places","Boat to Île aux Cerfs","url"],
+  "kind": "link",
+  "area": "east",
+  "source": "https://mauritiusmaps.com/en/place/ile-aux-cerfs",
+  "as_of": "2026-12-30"
+ },
+ {
+  "path": ["leisure","East coast, near Belle Mare","places","Bras d'Eau National Park","tag"],
+  "kind": "description",
+  "area": "east",
+  "source": "https://mauritiusgem.com/places/bras-deau",
+  "as_of": "2026-12-30"
+ },
+ {
+  "path": ["leisure","East coast, near Belle Mare","places","Bras d'Eau National Park","facts","Price",1],
+  "kind": "price",
+  "area": "east",
+  "source": "https://mauritiusgem.com/places/bras-deau",
+  "as_of": "2026-12-30"
+ },
+ {
+  "path": ["leisure","East coast, near Belle Mare","places","Bras d'Eau National Park","facts","Open",1],
+  "kind": "hours",
+  "area": "east",
+  "source": "https://mauritiusgem.com/places/bras-deau",
+  "as_of": "2026-12-30",
+  "on_page": false
+ },
+ {
+  "path": ["leisure","East coast, near Belle Mare","places","Bras d'Eau National Park","facts","Bring",1],
+  "kind": "description",
+  "area": "east",
+  "source": "https://mauritiusgem.com/places/bras-deau",
+  "as_of": "2026-12-30"
+ },
+ {
+  "path": ["leisure","East coast, near Belle Mare","places","Bras d'Eau National Park","url"],
+  "kind": "link",
+  "area": "east",
+  "source": "https://mauritiusgem.com/places/bras-deau",
+  "as_of": "2026-12-30"
+ },
+ {
+  "path": ["leisure","East coast, near Belle Mare","places","Flacq market","tag"],
+  "kind": "description",
+  "area": "east",
+  "source": "https://www.cestee.com/destination/mauritius/central-flacq-market",
+  "as_of": "2026-12-30"
+ },
+ {
+  "path": ["leisure","East coast, near Belle Mare","places","Flacq market","facts","Open",1],
+  "kind": "hours",
+  "area": "east",
+  "source": "https://www.cestee.com/destination/mauritius/central-flacq-market",
+  "as_of": "2026-12-30",
+  "on_page": true
+ },
+ {
+  "path": ["leisure","East coast, near Belle Mare","places","Flacq market","facts","Holidays",1],
+  "kind": "holiday",
+  "area": "east",
+  "source": "https://www.cestee.com/destination/mauritius/central-flacq-market",
+  "as_of": "2026-12-30",
+  "until": "2027-01-02"
+ },
+ {
+  "path": ["leisure","East coast, near Belle Mare","places","Flacq market","url"],
+  "kind": "link",
+  "area": "east",
+  "source": "https://www.cestee.com/destination/mauritius/central-flacq-market",
+  "as_of": "2026-12-30"
+ },
+ {
+  "path": ["leisure","East coast, near Belle Mare","places","Undersea walk","tag"],
+  "kind": "description",
+  "area": "east",
+  "source": "https://mauritiusattractions.com/underwater-walk-belle-mare-p-1650.html",
+  "as_of": "2026-12-30"
+ },
+ {
+  "path": ["leisure","East coast, near Belle Mare","places","Undersea walk","facts","Price",1],
+  "kind": "price",
+  "area": "east",
+  "source": "https://mauritiusattractions.com/underwater-walk-belle-mare-p-1650.html",
+  "as_of": "2026-12-30",
+  "on_page": true
+ },
+ {
+  "path": ["leisure","East coast, near Belle Mare","places","Undersea walk","facts","Time",1],
+  "kind": "description",
+  "area": "east",
+  "source": "https://mauritiusattractions.com/underwater-walk-belle-mare-p-1650.html",
+  "as_of": "2026-12-30"
+ },
+ {
+  "path": ["leisure","East coast, near Belle Mare","places","Undersea walk","url"],
+  "kind": "link",
+  "area": "east",
+  "source": "https://mauritiusattractions.com/underwater-walk-belle-mare-p-1650.html",
+  "as_of": "2026-12-30"
+ },
+ {
+  "path": ["leisure","East coast, near Belle Mare","places","Horse riding on the beach","tag"],
+  "kind": "description",
+  "area": "east",
+  "source": "https://mauritiusattractions.com/horse-riding-belle-mare-beach-p-676.html",
+  "as_of": "2026-12-30"
+ },
+ {
+  "path": ["leisure","East coast, near Belle Mare","places","Horse riding on the beach","facts","Price",1],
+  "kind": "price",
+  "area": "east",
+  "source": "https://mauritiusattractions.com/horse-riding-belle-mare-beach-p-676.html",
+  "as_of": "2026-12-30",
+  "on_page": true
+ },
+ {
+  "path": ["leisure","East coast, near Belle Mare","places","Horse riding on the beach","url"],
+  "kind": "link",
+  "area": "east",
+  "source": "https://mauritiusattractions.com/horse-riding-belle-mare-beach-p-676.html",
+  "as_of": "2026-12-30"
+ },
+ {
+  "path": ["leisure","East coast, near Belle Mare","places","Beach Rouge","tag"],
+  "kind": "description",
+  "area": "east",
+  "source": "https://wanderlog.com/place/details/1391073/beach-rouge-lux-belle-mare",
+  "as_of": "2026-12-30"
+ },
+ {
+  "path": ["leisure","East coast, near Belle Mare","places","Beach Rouge","facts","Open",1],
+  "kind": "hours",
+  "area": "east",
+  "source": "https://wanderlog.com/place/details/1391073/beach-rouge-lux-belle-mare",
+  "as_of": "2026-12-30",
+  "on_page": false
+ },
+ {
+  "path": ["leisure","East coast, near Belle Mare","places","Beach Rouge","tel"],
+  "kind": "contact",
+  "area": "east",
+  "source": "https://wanderlog.com/place/details/1391073/beach-rouge-lux-belle-mare",
+  "as_of": "2026-12-30",
+  "on_page": true
+ },
+ {
+  "path": ["leisure","East coast, near Belle Mare","places","Beach Rouge","url"],
+  "kind": "link",
+  "area": "east",
+  "source": "https://wanderlog.com/place/details/1391073/beach-rouge-lux-belle-mare",
+  "as_of": "2026-12-30"
+ },
+ {
+  "path": ["leisure","East coast, near Belle Mare","places","Beach Rouge","quote",0],
+  "kind": "review",
+  "area": "east",
+  "source": "https://wanderlog.com/place/details/1391073/beach-rouge-lux-belle-mare",
+  "as_of": "2026-12-30",
+  "on_page": true
+ },
+ {
+  "path": ["leisure","East coast, near Belle Mare","places","Chez Tino","tag"],
+  "kind": "description",
+  "area": "east",
+  "source": "https://restaurants.mu/restaurant/chez-tino-trou-d-eau-douce--ChIJmbjFzun6fCER9Q3JWpkFRDY",
+  "as_of": "2026-12-30"
+ },
+ {
+  "path": ["leisure","East coast, near Belle Mare","places","Chez Tino","facts","Open",1],
+  "kind": "hours",
+  "area": "east",
+  "source": "https://restaurants.mu/restaurant/chez-tino-trou-d-eau-douce--ChIJmbjFzun6fCER9Q3JWpkFRDY",
+  "as_of": "2026-12-30",
+  "on_page": true
+ },
+ {
+  "path": ["leisure","East coast, near Belle Mare","places","Chez Tino","tel"],
+  "kind": "contact",
+  "area": "east",
+  "source": "https://restaurants.mu/restaurant/chez-tino-trou-d-eau-douce--ChIJmbjFzun6fCER9Q3JWpkFRDY",
+  "as_of": "2026-12-30",
+  "on_page": true
+ },
+ {
+  "path": ["leisure","East coast, near Belle Mare","places","Chez Tino","url"],
+  "kind": "link",
+  "area": "east",
+  "source": "https://restaurants.mu/restaurant/chez-tino-trou-d-eau-douce--ChIJmbjFzun6fCER9Q3JWpkFRDY",
+  "as_of": "2026-12-30"
+ },
+ {
+  "path": ["leisure","East coast, near Belle Mare","places","Chez Tino","quote",0],
+  "kind": "review",
+  "area": "east",
+  "source": "https://wanderlog.com/place/details/2802898/chez-tino",
+  "as_of": "2026-12-30",
+  "on_page": true
+ },
+ {
+  "path": ["leisure","During the surf, near Tamarin","places","KOKO Café","tag"],
+  "kind": "description",
+  "area": "west",
+  "source": "https://restaurants.mu/restaurant/koko-cafe-tamarin--ChIJ1a59v81DfCERFy8ZDi6CZ-Y",
+  "as_of": "2026-12-26"
+ },
+ {
+  "path": ["leisure","During the surf, near Tamarin","places","KOKO Café","facts","Open",1],
+  "kind": "hours",
+  "area": "west",
+  "source": "https://restaurants.mu/restaurant/koko-cafe-tamarin--ChIJ1a59v81DfCERFy8ZDi6CZ-Y",
+  "as_of": "2026-12-26",
+  "on_page": true
+ },
+ {
+  "path": ["leisure","During the surf, near Tamarin","places","KOKO Café","tel"],
+  "kind": "contact",
+  "area": "west",
+  "source": "https://restaurants.mu/restaurant/koko-cafe-tamarin--ChIJ1a59v81DfCERFy8ZDi6CZ-Y",
+  "as_of": "2026-12-26",
+  "on_page": true
+ },
+ {
+  "path": ["leisure","During the surf, near Tamarin","places","KOKO Café","url"],
+  "kind": "link",
+  "area": "west",
+  "source": "https://restaurants.mu/restaurant/koko-cafe-tamarin--ChIJ1a59v81DfCERFy8ZDi6CZ-Y",
+  "as_of": "2026-12-26"
+ },
+ {
+  "path": ["leisure","During the surf, near Tamarin","places","Seven Colours Spa","tag"],
+  "kind": "description",
+  "area": "west",
+  "source": "https://deals.mu/mauritian-massage-seven-colours-spa-veranda-tamarin/",
+  "as_of": "2026-12-26"
+ },
+ {
+  "path": ["leisure","During the surf, near Tamarin","places","Seven Colours Spa","facts","Open",1],
+  "kind": "hours",
+  "area": "west",
+  "source": "https://deals.mu/mauritian-massage-seven-colours-spa-veranda-tamarin/",
+  "as_of": "2026-12-26",
+  "on_page": true
+ },
+ {
+  "path": ["leisure","During the surf, near Tamarin","places","Seven Colours Spa","facts","Price",1],
+  "kind": "price",
+  "area": "west",
+  "source": "https://deals.mu/mauritian-massage-seven-colours-spa-veranda-tamarin/",
+  "as_of": "2026-12-26",
+  "on_page": false
+ },
+ {
+  "path": ["leisure","During the surf, near Tamarin","places","Seven Colours Spa","url"],
+  "kind": "link",
+  "area": "west",
+  "source": "https://deals.mu/mauritian-massage-seven-colours-spa-veranda-tamarin/",
+  "as_of": "2026-12-26"
+ },
+ {
+  "path": ["leisure","During the surf, near Tamarin","places","Tamarin Arts Centre","tag"],
+  "kind": "description",
+  "area": "west",
+  "source": "https://www.tamarinartscentre.com/",
+  "as_of": "2026-12-26"
+ },
+ {
+  "path": ["leisure","During the surf, near Tamarin","places","Tamarin Arts Centre","facts","Open",1],
+  "kind": "hours",
+  "area": "west",
+  "source": "https://www.tamarinartscentre.com/",
+  "as_of": "2026-12-26"
+ },
+ {
+  "path": ["leisure","During the surf, near Tamarin","places","Tamarin Arts Centre","url"],
+  "kind": "link",
+  "area": "west",
+  "source": "https://www.tamarinartscentre.com/",
+  "as_of": "2026-12-26"
+ },
+ {
+  "path": ["leisure","During the surf, near Tamarin","places","Ruisseau Créole","tag"],
+  "kind": "description",
+  "area": "west",
+  "source": null,
+  "as_of": "2026-12-26"
+ },
+ {
+  "path": ["leisure","Together afterwards","places","Moon Bar'k","tag"],
+  "kind": "description",
+  "area": "west",
+  "source": "https://moonbark.mu/",
+  "as_of": "2026-12-26"
+ },
+ {
+  "path": ["leisure","Together afterwards","places","Moon Bar'k","facts","Sunset",1],
+  "kind": "hours",
+  "area": "west",
+  "source": "https://moonbark.mu/",
+  "as_of": "2026-12-26",
+  "on_page": true
+ },
+ {
+  "path": ["leisure","Together afterwards","places","Moon Bar'k","facts","Dinner",1],
+  "kind": "hours",
+  "area": "west",
+  "source": "https://moonbark.mu/",
+  "as_of": "2026-12-26",
+  "on_page": true
+ },
+ {
+  "path": ["leisure","Together afterwards","places","Moon Bar'k","facts","Booking",1],
+  "kind": "price",
+  "area": "west",
+  "source": "https://moonbark.mu/",
+  "as_of": "2026-12-26",
+  "on_page": true
+ },
+ {
+  "path": ["leisure","Together afterwards","places","Moon Bar'k","tel"],
+  "kind": "contact",
+  "area": "west",
+  "source": "https://moonbark.mu/",
+  "as_of": "2026-12-26",
+  "on_page": false
+ },
+ {
+  "path": ["leisure","Together afterwards","places","Moon Bar'k","url"],
+  "kind": "link",
+  "area": "west",
+  "source": "https://moonbark.mu/",
+  "as_of": "2026-12-26"
+ },
+ {
+  "path": ["leisure","Together afterwards","places","Moon Bar'k","quote",0],
+  "kind": "review",
+  "area": "west",
+  "source": "https://moonbark.mu/",
+  "as_of": "2026-12-26",
+  "on_page": true
+ },
+ {
+  "path": ["leisure","Together afterwards","places","Rhumerie de Chamarel","tag"],
+  "kind": "description",
+  "area": "south",
+  "source": "https://www.rhumeriedechamarel.com/",
+  "as_of": "2026-12-26"
+ },
+ {
+  "path": ["leisure","Together afterwards","places","Rhumerie de Chamarel","facts","Tours",1],
+  "kind": "hours",
+  "area": "south",
+  "source": "https://www.rhumeriedechamarel.com/",
+  "as_of": "2026-12-26",
+  "on_page": false
+ },
+ {
+  "path": ["leisure","Together afterwards","places","Rhumerie de Chamarel","facts","Price",1],
+  "kind": "price",
+  "area": "south",
+  "source": "https://www.rhumeriedechamarel.com/",
+  "as_of": "2026-12-26",
+  "on_page": false
+ },
+ {
+  "path": ["leisure","Together afterwards","places","Rhumerie de Chamarel","tel"],
+  "kind": "contact",
+  "area": "south",
+  "source": "https://www.rhumeriedechamarel.com/",
+  "as_of": "2026-12-26",
+  "on_page": true
+ },
+ {
+  "path": ["leisure","Together afterwards","places","Rhumerie de Chamarel","url"],
+  "kind": "link",
+  "area": "south",
+  "source": "https://www.rhumeriedechamarel.com/",
+  "as_of": "2026-12-26"
+ },
+ {
+  "path": ["leisure","Together afterwards","places","Seven Coloured Earth","tag"],
+  "kind": "description",
+  "area": "south",
+  "source": "https://chamarel7colouredearth.com/",
+  "as_of": "2026-12-26"
+ },
+ {
+  "path": ["leisure","Together afterwards","places","Seven Coloured Earth","facts","Open",1],
+  "kind": "hours",
+  "area": "south",
+  "source": "https://chamarel7colouredearth.com/",
+  "as_of": "2026-12-26",
+  "on_page": false
+ },
+ {
+  "path": ["leisure","Together afterwards","places","Seven Coloured Earth","facts","Price",1],
+  "kind": "price",
+  "area": "south",
+  "source": "https://chamarel7colouredearth.com/",
+  "as_of": "2026-12-26",
+  "on_page": false
+ },
+ {
+  "path": ["leisure","Together afterwards","places","Seven Coloured Earth","url"],
+  "kind": "link",
+  "area": "south",
+  "source": "https://chamarel7colouredearth.com/",
+  "as_of": "2026-12-26"
+ },
+ {
+  "path": ["leisure","Together afterwards","places","Île aux Bénitiers by catamaran","tag"],
+  "kind": "description",
+  "area": "west",
+  "source": "https://www.sejour-maurice.com/en/activity/catamaran-cruise-to-ile-aux-benitiers/",
+  "as_of": "2026-12-26"
+ },
+ {
+  "path": ["leisure","Together afterwards","places","Île aux Bénitiers by catamaran","facts","Price",1],
+  "kind": "price",
+  "area": "west",
+  "source": "https://www.sejour-maurice.com/en/activity/catamaran-cruise-to-ile-aux-benitiers/",
+  "as_of": "2026-12-26",
+  "on_page": false
+ },
+ {
+  "path": ["leisure","Together afterwards","places","Île aux Bénitiers by catamaran","facts","Time",1],
+  "kind": "description",
+  "area": "west",
+  "source": "https://www.sejour-maurice.com/en/activity/catamaran-cruise-to-ile-aux-benitiers/",
+  "as_of": "2026-12-26"
+ },
+ {
+  "path": ["leisure","Together afterwards","places","Île aux Bénitiers by catamaran","url"],
+  "kind": "link",
+  "area": "west",
+  "source": "https://www.sejour-maurice.com/en/activity/catamaran-cruise-to-ile-aux-benitiers/",
+  "as_of": "2026-12-26"
+ },
+ {"path":["toilets","mare","places","Belle Mare, main beach",0],"kind":"toilets","area":"east","source":"osm:way/677855145","as_of":"2026-12-30"},
+ {"path":["toilets","mare","places","Belle Mare, north end",0],"kind":"toilets","area":"east","source":"osm:way/677856173","as_of":"2026-12-30"},
+ {"path":["toilets","mare","note"],"kind":"toilets","area":"east","source":null,"as_of":"2026-12-30"},
+ {
+  "path": ["toilets","park","places","Bras d'Eau Road, by the national park",0],
+  "kind": "toilets",
+  "area": "east",
+  "source": "osm:node/12001014757",
+  "as_of": "2026-12-30"
+ },
+ {"path":["toilets","park","note"],"kind":"toilets","area":"east","source":null,"as_of":"2026-12-30"},
+ {"path":["toilets","trou","places","By the beach",0],"kind":"toilets","area":"east","source":"osm:node/10760821924","as_of":"2026-12-30"},
+ {"path":["toilets","trou","places","Near the boat jetty",0],"kind":"toilets","area":"east","source":"osm:node/10758243941","as_of":"2026-12-30"},
+ {"path":["toilets","trou","note"],"kind":"toilets","area":"east","source":null,"as_of":"2026-12-30"},
+ {"path":["toilets","cerfs","places","On the island",0],"kind":"toilets","area":"east","source":"osm:way/679653686","as_of":"2026-12-30"},
+ {
+  "path": ["toilets","cerfs","places","Trou d'Eau Douce, near the jetty",0],
+  "kind": "toilets",
+  "area": "east",
+  "source": "osm:node/10758243941",
+  "as_of": "2026-12-30"
+ },
+ {"path":["toilets","cerfs","note"],"kind":"toilets","area":"east","source":null,"as_of":"2026-12-30"},
+ {"path":["toilets","choisy","places","North end",0],"kind":"toilets","area":"north","source":"osm:node/4221424289","as_of":"2026-12-26"},
+ {"path":["toilets","choisy","note"],"kind":"toilets","area":"north","source":null,"as_of":"2026-12-26"},
+ {"path":["toilets","biches","places","By the beach",0],"kind":"toilets","area":"north","source":"osm:node/1564822771","as_of":"2026-12-26"},
+ {"path":["toilets","biches","places","North side",0],"kind":"toilets","area":"north","source":"osm:node/9682870306","as_of":"2026-12-26"},
+ {"path":["toilets","biches","note"],"kind":"toilets","area":"north","source":null,"as_of":"2026-12-26"},
+ {"path":["toilets","sables","places","Pointe aux Sables",0],"kind":"toilets","area":"west","source":"osm:node/3111783529","as_of":"2026-12-26"},
+ {"path":["toilets","sables","places","Petit Verger (Ti Lac)",0],"kind":"toilets","area":"west","source":"osm:way/1560807870","as_of":"2026-12-26"},
+ {"path":["toilets","sables","note"],"kind":"toilets","area":"west","source":null,"as_of":"2026-12-26"},
+ {"path":["toilets","albion","places","Behind the beach",0],"kind":"toilets","area":"west","source":"osm:node/10862835750","as_of":"2026-12-26"},
+ {"path":["toilets","albion","note"],"kind":"toilets","area":"west","source":null,"as_of":"2026-12-26"},
+ {"path":["toilets","flic","places","North",0],"kind":"toilets","area":"west","source":"osm:node/6154124211","as_of":"2026-12-26"},
+ {"path":["toilets","flic","places","Middle",0],"kind":"toilets","area":"west","source":"osm:node/828423328","as_of":"2026-12-26"},
+ {"path":["toilets","flic","places","South",0],"kind":"toilets","area":"west","source":"osm:node/5558929279","as_of":"2026-12-26"},
+ {"path":["toilets","flic","note"],"kind":"toilets","area":"west","source":null,"as_of":"2026-12-26"},
+ {"path":["toilets","wolmar","places","Behind the beach",0],"kind":"toilets","area":"west","source":"osm:way/125736592","as_of":"2026-12-26"},
+ {"path":["toilets","wolmar","note"],"kind":"toilets","area":"west","source":null,"as_of":"2026-12-26"},
+ {"path":["toilets","tamarin","places","Avenue Rose",0],"kind":"toilets","area":"west","source":"osm:way/1164206188","as_of":"2026-12-26"},
+ {"path":["toilets","tamarin","note"],"kind":"toilets","area":"west","source":null,"as_of":"2026-12-26"},
+ {"path":["toilets","preneuse","places","Royal Road",0],"kind":"toilets","area":"west","source":"osm:node/8108490022","as_of":"2026-12-26"},
+ {"path":["toilets","preneuse","note"],"kind":"toilets","area":"west","source":null,"as_of":"2026-12-26"},
+ {
+  "path": ["toilets","morne","places","North end of the public beach",0],
+  "kind": "toilets",
+  "area": "south",
+  "source": "osm:node/14038766201",
+  "as_of": "2026-12-26"
+ },
+ {"path":["toilets","morne","note"],"kind":"toilets","area":"south","source":null,"as_of":"2026-12-26"},
+ {
+  "path": ["toilets","prairie","places","Coastal road, towards Baie du Cap",0],
+  "kind": "toilets",
+  "area": "south",
+  "source": "osm:node/13412787601",
+  "as_of": "2026-12-26"
+ },
+ {"path":["toilets","prairie","note"],"kind":"toilets","area":"south","source":null,"as_of":"2026-12-26"},
+ {"path":["nearby","Belle Mare","places","Beach Cafe",2],"kind":"place","area":"east","source":"osm:node/6347086250","as_of":"2026-12-30"},
+ {"path":["nearby","Belle Mare","places","Raj Super Snack",2],"kind":"place","area":"east","source":"osm:way/677858681","as_of":"2026-12-30"},
+ {"path":["nearby","Belle Mare","places","Restaurant Ravi",2],"kind":"place","area":"east","source":"osm:way/677855099","as_of":"2026-12-30"},
+ {"path":["nearby","Belle Mare","places","Poonam",2],"kind":"place","area":"east","source":"osm:node/6347086247","as_of":"2026-12-30"},
+ {"path":["nearby","Belle Mare","places","Community Health Centre",2],"kind":"hours","area":"east","source":"osm:way/677855079","as_of":"2026-12-30"},
+ {"path":["nearby","Belle Mare","places","At the public beach",2],"kind":"place","area":"east","source":null,"as_of":"2026-12-30"},
+ {"path":["nearby","Belle Mare","places","Public beach",2],"kind":"place","area":"east","source":"osm:way/677855145","as_of":"2026-12-30"},
+ {"path":["nearby","Trou d'Eau Douce","places","KOACAFE",2],"kind":"place","area":"east","source":"osm:node/10760821917","as_of":"2026-12-30"},
+ {
+  "path": ["nearby","Trou d'Eau Douce","places","Green Island Beach",2],
+  "kind": "hours",
+  "area": "east",
+  "source": "osm:node/6479025874",
+  "as_of": "2026-12-30"
+ },
+ {
+  "path": ["nearby","Trou d'Eau Douce","places","Sous le Manguier",2],
+  "kind": "hours",
+  "area": "east",
+  "source": "osm:node/12043858569",
+  "as_of": "2026-12-30"
+ },
+ {"path":["nearby","Trou d'Eau Douce","places","Pizza de l'Est",2],"kind":"hours","area":"east","source":"osm:node/11145878139","as_of":"2026-12-30"},
+ {"path":["nearby","Trou d'Eau Douce","places","Save Mart",2],"kind":"place","area":"east","source":"osm:node/7098259854","as_of":"2026-12-30"},
+ {"path":["nearby","Trou d'Eau Douce","places","By the beach",2],"kind":"place","area":"east","source":"osm:node/10760821924","as_of":"2026-12-30"},
+ {"path":["nearby","Centre de Flacq","places","Super U",2],"kind":"place","area":"east","source":"osm:node/6060703445","as_of":"2026-12-30"},
+ {"path":["nearby","Centre de Flacq","places","Winner's",2],"kind":"place","area":"east","source":"osm:node/2998094849","as_of":"2026-12-30"},
+ {"path":["nearby","Centre de Flacq","places","Pharmacy Rose",2],"kind":"place","area":"east","source":"osm:node/5106618424","as_of":"2026-12-30"},
+ {"path":["nearby","Centre de Flacq","places","MCB",2],"kind":"place","area":"east","source":"osm:node/2672649244","as_of":"2026-12-30"},
+ {"path":["nearby","Centre de Flacq","places","Sir Anerood Jugnauth Hospital",2],"kind":"place","area":"east","source":null,"as_of":"2026-12-30"},
+ {
+  "path": ["nearby","Poste Lafayette and Roches Noires","places","Seabell",2],
+  "kind": "place",
+  "area": "east",
+  "source": "osm:node/6364033502",
+  "as_of": "2026-12-30"
+ },
+ {
+  "path": ["nearby","Poste Lafayette and Roches Noires","places","Mr Berti",2],
+  "kind": "hours",
+  "area": "east",
+  "source": "osm:node/11494526049",
+  "as_of": "2026-12-30"
+ },
+ {
+  "path": ["nearby","Poste Lafayette and Roches Noires","places","Le Poivrier La Plage",2],
+  "kind": "hours",
+  "area": "east",
+  "source": "osm:node/9663564358",
+  "as_of": "2026-12-30"
+ },
+ {"path":["nearby","Tamarin","places","Coffee Shore",2],"kind":"place","area":"west","source":"osm:node/13906365372","as_of":"2026-12-26"},
+ {"path":["nearby","Tamarin","places","KOKO Café",2],"kind":"place","area":"west","source":null,"as_of":"2026-12-26"},
+ {"path":["nearby","Tamarin","places","The Break",2],"kind":"place","area":"west","source":null,"as_of":"2026-12-26"},
+ {"path":["nearby","Tamarin","places","La Cosa Nostra",2],"kind":"hours","area":"west","source":"osm:node/2162906714","as_of":"2026-12-26"},
+ {"path":["nearby","Tamarin","places","Le Whatever",2],"kind":"hours","area":"west","source":"osm:node/5475418785","as_of":"2026-12-26"},
+ {"path":["nearby","Tamarin","places","At the beach",2],"kind":"place","area":"west","source":null,"as_of":"2026-12-26"},
+ {"path":["nearby","Tamarin","places","Behind the beach",2],"kind":"place","area":"west","source":"osm:way/1164206188","as_of":"2026-12-26"},
+ {"path":["nearby","Tamarin","places","Royal Road",2],"kind":"place","area":"west","source":null,"as_of":"2026-12-26"},
+ {"path":["nearby","Tamarin","places","Life Medical Center",2],"kind":"place","area":"west","source":"osm:way/1199469506","as_of":"2026-12-26"},
+ {"path":["nearby","Le Morne","places","Embafilao",2],"kind":"hours","area":"south","source":"osm:node/2163827313","as_of":"2026-12-26"},
+ {"path":["nearby","Le Morne","places","Wapalapam",2],"kind":"place","area":"south","source":null,"as_of":"2026-12-26"},
+ {"path":["nearby","Le Morne","places","Public beach",2],"kind":"place","area":"south","source":"osm:node/14038766201","as_of":"2026-12-26"},
+ {"path":["nearby","Flic en Flac","places","Coffee Corner",2],"kind":"place","area":"west","source":"osm:node/4981911848","as_of":"2026-12-26"},
+ {"path":["nearby","Flic en Flac","places","Jerk House",2],"kind":"hours","area":"west","source":"osm:node/14049007015","as_of":"2026-12-26"},
+ {"path":["nearby","Flic en Flac","places","Jumbo Express",2],"kind":"hours","area":"west","source":"osm:node/1879325578","as_of":"2026-12-26"},
+ {"path":["nearby","Flic en Flac","places","Clinique de L'Occident",2],"kind":"hours","area":"west","source":"osm:way/508882349","as_of":"2026-12-26"},
+ {
+  "path": ["nearby","Flic en Flac","places","Pharmacie de L'Occident",2],
+  "kind": "hours",
+  "area": "west",
+  "source": "osm:node/4981968903",
+  "as_of": "2026-12-26"
+ },
+ {"path":["nearby","Flic en Flac","places","MCB",2],"kind":"place","area":"west","source":"osm:node/828423363","as_of":"2026-12-26"},
+ {"path":["nearby","Flic en Flac","places","Public beach",2],"kind":"place","area":"west","source":"osm:node/6154124211","as_of":"2026-12-26"},
+ {"path":["nearby","Mont Choisy","places","Coral Azur",2],"kind":"hours","area":"north","source":null,"as_of":"2026-12-26"},
+ {"path":["nearby","Mont Choisy","places","Stephanie Snack",2],"kind":"hours","area":"north","source":"osm:node/5600439621","as_of":"2026-12-26"},
+ {"path":["nearby","Mont Choisy","places","North end",2],"kind":"place","area":"north","source":"osm:node/4221424289","as_of":"2026-12-26"},
+ {
+  "path": ["tides"],
+  "kind": "tides",
+  "area": "all",
+  "source": "https://metservice.intnet.mu/sun-moon-and-tides-tides-mauritius.php",
+  "as_of": "2026-12-26",
+  "until": "2027-01-31"
+ }
+]

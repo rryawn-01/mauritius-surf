@@ -1,1 +1,16 @@
-[]
+[
+ {
+  "date": "2026-12-30",
+  "areas": "all",
+  "trip": ["2027-01-02","2027-01-03"],
+  "changes": [
+   {
+    "what": "Pryde Club, lessons",
+    "old": "2 hours by boat, equipment included. Group Rs 4'600 each, private Rs 6'900",
+    "new": "2 hours, equipment included. Group Rs 4'600 each, two people Rs 5'750 each, private Rs 6'900. Boat extra",
+    "source": "https://prydeclub.com/prices/pryde-club-prices-en.pdf"
+   },
+   {"what":"Pryde Club, website","old":"https://prydeclub.com/school/surfing/","new":"https://prydeclub.com/","source":"https://prydeclub.com/"}
+  ]
+ }
+]

@@ -1,6 +1,18 @@
 // Written by update/update.js from the files in data/. Edit those, then run: node update/update.js build
 const DATA = {
  "checked": "26.12.2026, and 30.12.2026 for the east coast",
+ "update": {
+  "date": "30.12.2026",
+  "changes": [
+   {
+    "what": "Pryde Club, lessons",
+    "old": "2 hours by boat, equipment included. Group Rs 4'600 each, private Rs 6'900",
+    "new": "2 hours, equipment included. Group Rs 4'600 each, two people Rs 5'750 each, private Rs 6'900. Boat extra",
+    "source": "https://prydeclub.com/prices/pryde-club-prices-en.pdf"
+   },
+   {"what":"Pryde Club, website","old":"https://prydeclub.com/school/surfing/","new":"https://prydeclub.com/","source":"https://prydeclub.com/"}
+  ]
+ },
  "levels": {
   "1": {"name":"Absolute beginner","about":"First lessons, whitewater","min":0.3,"good":0.8,"max":1.1,"wind":25,"gust":45,"guided":true,"hours":[9,17]},
   "2": {"name":"Beginner","about":"Standing up, first small green waves","min":0.4,"good":1,"max":1.3,"wind":25,"gust":45,"guided":true,"hours":[9,17]},
@@ -268,11 +280,11 @@ const DATA = {
    "drive": {"flic":37,"port":54,"baie":73,"moka":52,"mare":87},
    "tag": "Lessons and boat transfers",
    "facts": [
-    ["Lessons","2 hours by boat, equipment included. Group Rs 4'600 each, private Rs 6'900"],
+    ["Lessons","2 hours, equipment included. Group Rs 4'600 each, two people Rs 5'750 each, private Rs 6'900. Boat extra"],
     ["Boat only","Small Reef Rs 1'150 return, other spots Rs 2'300"]
    ],
    "tel": "+230 5989 1060",
-   "url": "https://prydeclub.com/school/surfing/"
+   "url": "https://prydeclub.com/"
   },
   {
    "name": "Kitecamp Mauritius",
