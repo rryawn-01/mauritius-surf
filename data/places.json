@@ -297,7 +297,7 @@
    "name": "Aquacity",
    "where": "Coastal Road, Belle Mare",
    "tag": "Kayaking, parasailing, and water-skiing",
-   "facts": [["Prices","Call first, also for opening hours"]],
+   "facts": [["Prices","Call first. Open about 8h30-16h"]],
    "tel": "+230 5834 4620",
    "url": "https://aquacitymauritius.com/"
   },
@@ -655,7 +655,7 @@
      "facts": [
       ["Price","About Rs 450 to 800 return each"],
       ["First boat","About 8h30-9h"],
-      ["Last boat back","16h-17h, so ask when you pay"],
+      ["Last boat back","About 16h-16h30, so ask when you pay"],
       ["Waterfall","Some boats add Grand River South East"]
      ],
      "at": [-20.2435,57.7867],
@@ -665,7 +665,7 @@
      "name": "Bras d'Eau National Park",
      "tag": "Easy, flat, and shady forest trails, 2 to 5 km",
      "drive": {"flic":59,"port":37,"baie":27,"moka":42,"mare":12},
-     "facts": [["Price","Free"],["Open","About 9h-17h"],["Bring","Water and insect repellent"]],
+     "facts": [["Price","Free"],["Open","Until about 16h30"],["Bring","Water and insect repellent"]],
      "at": [-20.1453,57.7267],
      "url": "https://mauritiusgem.com/places/bras-deau"
     },
@@ -785,7 +785,7 @@
     {
      "name": "Île aux Bénitiers by catamaran",
      "tag": "Day cruise from Black River with lunch and snorkelling",
-     "facts": [["Price","About EUR 60 to 100 each"],["Time","7 to 8 hours, book a day ahead"]],
+     "facts": [["Price","EUR 78 each, EUR 38 for children aged 3 to 12"],["Time","7 to 8 hours, book a day ahead"]],
      "url": "https://www.sejour-maurice.com/en/activity/catamaran-cruise-to-ile-aux-benitiers/"
     }
    ]

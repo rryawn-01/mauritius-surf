@@ -1,16 +1,33 @@
 // Written by update/update.js from the files in data/. Edit those, then run: node update/update.js build
 const DATA = {
- "checked": "26.12.2026, and 30.12.2026 for the east coast",
+ "checked": "30.12.2026, and 26.12.2026 for the west coast",
  "update": {
   "date": "30.12.2026",
   "changes": [
    {
-    "what": "Pryde Club, lessons",
-    "old": "2 hours by boat, equipment included. Group Rs 4'600 each, private Rs 6'900",
-    "new": "2 hours, equipment included. Group Rs 4'600 each, two people Rs 5'750 each, private Rs 6'900. Boat extra",
-    "source": "https://prydeclub.com/prices/pryde-club-prices-en.pdf"
+    "what": "Boat to Île aux Cerfs, last boat back",
+    "old": "16h-17h, so ask when you pay",
+    "new": "About 16h-16h30, so ask when you pay",
+    "source": "https://www.avygeo.com/en/activities/61682-ile-aux-cerfs"
    },
-   {"what":"Pryde Club, website","old":"https://prydeclub.com/school/surfing/","new":"https://prydeclub.com/","source":"https://prydeclub.com/"}
+   {
+    "what": "Bras d'Eau National Park, open",
+    "old": "About 9h-17h",
+    "new": "Until about 16h30",
+    "source": "https://getyourtoursmauritius.pages.dev/attractions/bras-deau-national-park"
+   },
+   {
+    "what": "Aquacity, prices",
+    "old": "Call first, also for opening hours",
+    "new": "Call first. Open about 8h30-16h",
+    "source": "https://aquacity.mu/product/undersea-walk/"
+   },
+   {
+    "what": "Île aux Bénitiers by catamaran, price",
+    "old": "About EUR 60 to 100 each",
+    "new": "EUR 78 each, EUR 38 for children aged 3 to 12",
+    "source": "https://www.sejour-maurice.com/en/activity/catamaran-cruise-to-ile-aux-benitiers/"
+   }
   ]
  },
  "levels": {
@@ -311,7 +328,7 @@ const DATA = {
    "name": "Aquacity",
    "where": "Coastal Road, Belle Mare",
    "tag": "Kayaking, parasailing, and water-skiing",
-   "facts": [["Prices","Call first, also for opening hours"]],
+   "facts": [["Prices","Call first. Open about 8h30-16h"]],
    "tel": "+230 5834 4620",
    "url": "https://aquacitymauritius.com/"
   },
@@ -669,7 +686,7 @@ const DATA = {
      "facts": [
       ["Price","About Rs 450 to 800 return each"],
       ["First boat","About 8h30-9h"],
-      ["Last boat back","16h-17h, so ask when you pay"],
+      ["Last boat back","About 16h-16h30, so ask when you pay"],
       ["Waterfall","Some boats add Grand River South East"]
      ],
      "at": [-20.2435,57.7867],
@@ -679,7 +696,7 @@ const DATA = {
      "name": "Bras d'Eau National Park",
      "tag": "Easy, flat, and shady forest trails, 2 to 5 km",
      "drive": {"flic":59,"port":37,"baie":27,"moka":42,"mare":12},
-     "facts": [["Price","Free"],["Open","About 9h-17h"],["Bring","Water and insect repellent"]],
+     "facts": [["Price","Free"],["Open","Until about 16h30"],["Bring","Water and insect repellent"]],
      "at": [-20.1453,57.7267],
      "url": "https://mauritiusgem.com/places/bras-deau"
     },
@@ -799,7 +816,7 @@ const DATA = {
     {
      "name": "Île aux Bénitiers by catamaran",
      "tag": "Day cruise from Black River with lunch and snorkelling",
-     "facts": [["Price","About EUR 60 to 100 each"],["Time","7 to 8 hours, book a day ahead"]],
+     "facts": [["Price","EUR 78 each, EUR 38 for children aged 3 to 12"],["Time","7 to 8 hours, book a day ahead"]],
      "url": "https://www.sejour-maurice.com/en/activity/catamaran-cruise-to-ile-aux-benitiers/"
     }
    ]

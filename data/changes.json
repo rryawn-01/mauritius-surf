@@ -5,6 +5,37 @@
   "trip": ["2027-01-02","2027-01-03"],
   "changes": [
    {
+    "what": "Boat to Île aux Cerfs, last boat back",
+    "old": "16h-17h, so ask when you pay",
+    "new": "About 16h-16h30, so ask when you pay",
+    "source": "https://www.avygeo.com/en/activities/61682-ile-aux-cerfs"
+   },
+   {
+    "what": "Bras d'Eau National Park, open",
+    "old": "About 9h-17h",
+    "new": "Until about 16h30",
+    "source": "https://getyourtoursmauritius.pages.dev/attractions/bras-deau-national-park"
+   },
+   {
+    "what": "Aquacity, prices",
+    "old": "Call first, also for opening hours",
+    "new": "Call first. Open about 8h30-16h",
+    "source": "https://aquacity.mu/product/undersea-walk/"
+   },
+   {
+    "what": "Île aux Bénitiers by catamaran, price",
+    "old": "About EUR 60 to 100 each",
+    "new": "EUR 78 each, EUR 38 for children aged 3 to 12",
+    "source": "https://www.sejour-maurice.com/en/activity/catamaran-cruise-to-ile-aux-benitiers/"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-30",
+  "areas": "all",
+  "trip": ["2027-01-02","2027-01-03"],
+  "changes": [
+   {
     "what": "Pryde Club, lessons",
     "old": "2 hours by boat, equipment included. Group Rs 4'600 each, private Rs 6'900",
     "new": "2 hours, equipment included. Group Rs 4'600 each, two people Rs 5'750 each, private Rs 6'900. Boat extra",

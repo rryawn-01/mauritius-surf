@@ -47,6 +47,14 @@
  "https://www.tamarinartscentre.com/": {"kind":"business","state":"ok","read":"2026-12-30"},
  "https://www.vialala.com/en/blog/que-faire-a-trou-d-eau-douce": {"kind":"guide","state":"ok","read":"2026-12-30"},
  "https://www.worldbeachguide.com/mauritius/pointe-aux-sables.htm": {"kind":"guide","state":"ok","read":"2026-12-30"},
- "https://prydeclub.com/prices/pryde-club-prices-en.pdf": {"kind":"added","state":"new","read":null},
- "https://prydeclub.com/": {"kind":"business","state":"new","read":null}
+ "https://prydeclub.com/prices/pryde-club-prices-en.pdf": {"kind":"added","state":"ok","read":"2026-12-30"},
+ "https://prydeclub.com/": {"kind":"business","state":"ok","read":"2026-12-30"},
+ "https://www.avygeo.com/en/activities/61682-ile-aux-cerfs": {"kind":"added","state":"new","read":null},
+ "https://getyourtoursmauritius.pages.dev/attractions/bras-deau-national-park": {"kind":"added","state":"new","read":null},
+ "https://aquacity.mu/product/undersea-walk/": {"kind":"added","state":"new","read":null},
+ "https://www.luxresorts.com/en/mauritius/hotel/luxbellemare/restaurants-bars/beach-rouge": {"kind":"added","state":"new","read":null},
+ "https://www.rhumeriedechamarel.com/la-visite-guidee/": {"kind":"added","state":"new","read":null},
+ "https://www.chamarel7colouredearth.com/faq": {"kind":"added","state":"new","read":null},
+ "https://surf-mauritius.com/school-surf-in-mauritius/": {"kind":"added","state":"new","read":null},
+ "https://wanderlog.com/place/details/630777/tou-korek-surf-shop": {"kind":"added","state":"new","read":null}
 }

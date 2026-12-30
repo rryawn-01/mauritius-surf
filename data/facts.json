@@ -616,9 +616,8 @@
   "path": ["shops","Tamarin Bay Surf School","facts","Lessons",1],
   "kind": "price",
   "area": "west",
-  "source": "https://surf-mauritius.com/rent-a-surf/",
-  "as_of": "2026-12-26",
-  "on_page": false
+  "source": "https://surf-mauritius.com/school-surf-in-mauritius/",
+  "as_of": "2026-12-30"
  },
  {
   "path": ["shops","Tamarin Bay Surf School","facts","Deposit",1],
@@ -662,7 +661,13 @@
  {"path":["shops","Tou Korek","tag"],"kind":"description","area":"south","source":"http://www.kitesurf.mu/","as_of":"2026-12-26"},
  {"path":["shops","Tou Korek","facts","Stock",1],"kind":"description","area":"south","source":"http://www.kitesurf.mu/","as_of":"2026-12-26"},
  {"path":["shops","Tou Korek","facts","Also",1],"kind":"description","area":"south","source":"http://www.kitesurf.mu/","as_of":"2026-12-26"},
- {"path":["shops","Tou Korek","facts","Open",1],"kind":"hours","area":"south","source":"http://www.kitesurf.mu/","as_of":"2026-12-26"},
+ {
+  "path": ["shops","Tou Korek","facts","Open",1],
+  "kind": "hours",
+  "area": "south",
+  "source": "https://wanderlog.com/place/details/630777/tou-korek-surf-shop",
+  "as_of": "2026-12-30"
+ },
  {"path":["shops","Tou Korek","facts","Or call",1],"kind":"contact","area":"south","source":"http://www.kitesurf.mu/","as_of":"2026-12-26"},
  {"path":["shops","Tou Korek","tel"],"kind":"contact","area":"south","source":"http://www.kitesurf.mu/","as_of":"2026-12-26"},
  {"path":["shops","Tou Korek","url"],"kind":"link","area":"south","source":"http://www.kitesurf.mu/","as_of":"2026-12-26"},
@@ -787,7 +792,13 @@
   "as_of": "2026-12-30"
  },
  {"path":["shops","Aquacity","tag"],"kind":"description","area":"east","source":"https://aquacitymauritius.com/","as_of":"2026-12-30"},
- {"path":["shops","Aquacity","facts","Prices",1],"kind":"price","area":"east","source":"https://aquacitymauritius.com/","as_of":"2026-12-30"},
+ {
+  "path": ["shops","Aquacity","facts","Prices",1],
+  "kind": "price",
+  "area": "east",
+  "source": "https://aquacity.mu/product/undersea-walk/",
+  "as_of": "2026-12-30"
+ },
  {"path":["shops","Aquacity","tel"],"kind":"contact","area":"east","source":"https://aquacitymauritius.com/","as_of":"2026-12-30"},
  {"path":["shops","Aquacity","url"],"kind":"link","area":"east","source":"https://aquacitymauritius.com/","as_of":"2026-12-30"},
  {
@@ -797,7 +808,7 @@
   "source": "https://www.decathlon.mu/search?q=surf",
   "as_of": "2026-12-26"
  },
- {"path":["shops","Decathlon Bagatelle","url"],"kind":"link","area":"centre","source":"https://www.decathlon.mu/search?q=surf","as_of":"2026-12-26"},
+ {"path":["shops","Decathlon Bagatelle","url"],"kind":"link","area":"centre","source":"https://www.decathlon.mu/search?q=surf","as_of":"2026-12-30"},
  {
   "path": ["shops","Decathlon Beau Plan","tag"],
   "kind": "description",
@@ -805,7 +816,7 @@
   "source": "https://www.decathlon.mu/search?q=surf",
   "as_of": "2026-12-26"
  },
- {"path":["shops","Decathlon Beau Plan","url"],"kind":"link","area":"centre","source":"https://www.decathlon.mu/search?q=surf","as_of":"2026-12-26"},
+ {"path":["shops","Decathlon Beau Plan","url"],"kind":"link","area":"centre","source":"https://www.decathlon.mu/search?q=surf","as_of":"2026-12-30"},
  {
   "path": ["shops","Billabong","tag"],
   "kind": "description",
@@ -855,9 +866,8 @@
   "path": ["leisure","East coast, near Belle Mare","places","Boat to Île aux Cerfs","facts","Last boat back",1],
   "kind": "hours",
   "area": "east",
-  "source": "https://mauritiusmaps.com/en/place/ile-aux-cerfs",
-  "as_of": "2026-12-30",
-  "on_page": false
+  "source": "https://www.avygeo.com/en/activities/61682-ile-aux-cerfs",
+  "as_of": "2026-12-30"
  },
  {
   "path": ["leisure","East coast, near Belle Mare","places","Boat to Île aux Cerfs","facts","Waterfall",1],
@@ -891,9 +901,8 @@
   "path": ["leisure","East coast, near Belle Mare","places","Bras d'Eau National Park","facts","Open",1],
   "kind": "hours",
   "area": "east",
-  "source": "https://mauritiusgem.com/places/bras-deau",
-  "as_of": "2026-12-30",
-  "on_page": false
+  "source": "https://getyourtoursmauritius.pages.dev/attractions/bras-deau-national-park",
+  "as_of": "2026-12-30"
  },
  {
   "path": ["leisure","East coast, near Belle Mare","places","Bras d'Eau National Park","facts","Bring",1],
@@ -1001,9 +1010,8 @@
   "path": ["leisure","East coast, near Belle Mare","places","Beach Rouge","facts","Open",1],
   "kind": "hours",
   "area": "east",
-  "source": "https://wanderlog.com/place/details/1391073/beach-rouge-lux-belle-mare",
-  "as_of": "2026-12-30",
-  "on_page": false
+  "source": "https://www.luxresorts.com/en/mauritius/hotel/luxbellemare/restaurants-bars/beach-rouge",
+  "as_of": "2026-12-30"
  },
  {
   "path": ["leisure","East coast, near Belle Mare","places","Beach Rouge","tel"],
@@ -1219,17 +1227,15 @@
   "path": ["leisure","Together afterwards","places","Rhumerie de Chamarel","facts","Tours",1],
   "kind": "hours",
   "area": "south",
-  "source": "https://www.rhumeriedechamarel.com/",
-  "as_of": "2026-12-26",
-  "on_page": false
+  "source": "https://www.rhumeriedechamarel.com/la-visite-guidee/",
+  "as_of": "2026-12-30"
  },
  {
   "path": ["leisure","Together afterwards","places","Rhumerie de Chamarel","facts","Price",1],
   "kind": "price",
   "area": "south",
-  "source": "https://www.rhumeriedechamarel.com/",
-  "as_of": "2026-12-26",
-  "on_page": false
+  "source": "https://www.rhumeriedechamarel.com/la-visite-guidee/",
+  "as_of": "2026-12-30"
  },
  {
   "path": ["leisure","Together afterwards","places","Rhumerie de Chamarel","tel"],
@@ -1257,17 +1263,15 @@
   "path": ["leisure","Together afterwards","places","Seven Coloured Earth","facts","Open",1],
   "kind": "hours",
   "area": "south",
-  "source": "https://chamarel7colouredearth.com/",
-  "as_of": "2026-12-26",
-  "on_page": false
+  "source": "https://www.chamarel7colouredearth.com/faq",
+  "as_of": "2026-12-30"
  },
  {
   "path": ["leisure","Together afterwards","places","Seven Coloured Earth","facts","Price",1],
   "kind": "price",
   "area": "south",
-  "source": "https://chamarel7colouredearth.com/",
-  "as_of": "2026-12-26",
-  "on_page": false
+  "source": "https://www.chamarel7colouredearth.com/faq",
+  "as_of": "2026-12-30"
  },
  {
   "path": ["leisure","Together afterwards","places","Seven Coloured Earth","url"],
@@ -1288,8 +1292,7 @@
   "kind": "price",
   "area": "west",
   "source": "https://www.sejour-maurice.com/en/activity/catamaran-cruise-to-ile-aux-benitiers/",
-  "as_of": "2026-12-26",
-  "on_page": false
+  "as_of": "2026-12-30"
  },
  {
   "path": ["leisure","Together afterwards","places","Île aux Bénitiers by catamaran","facts","Time",1],

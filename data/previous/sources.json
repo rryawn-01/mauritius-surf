@@ -17,7 +17,6 @@
  "https://mauritiusmaps.com/en/place/roches-noires": {"kind":"guide","state":"ok","read":"2026-12-30"},
  "https://metservice.intnet.mu/sun-moon-and-tides-tides-mauritius.php": {"kind":"official","state":"new","read":null},
  "https://moonbark.mu/": {"kind":"business","state":"ok","read":"2026-12-30"},
- "https://prydeclub.com/school/surfing/": {"kind":"business","state":"gone","read":null},
  "https://restaurants.mu/restaurant/chez-tino-trou-d-eau-douce--ChIJmbjFzun6fCER9Q3JWpkFRDY": {"kind":"reviews","state":"ok","read":"2026-12-30"},
  "https://restaurants.mu/restaurant/koko-cafe-tamarin--ChIJ1a59v81DfCERFy8ZDi6CZ-Y": {"kind":"reviews","state":"ok","read":"2026-12-30"},
  "https://surf-mauritius.com/rent-a-surf/": {"kind":"business","state":"ok","read":"2026-12-30"},
@@ -47,5 +46,7 @@
  "https://www.sejour-maurice.com/en/activity/catamaran-cruise-to-ile-aux-benitiers/": {"kind":"guide","state":"ok","read":"2026-12-30"},
  "https://www.tamarinartscentre.com/": {"kind":"business","state":"ok","read":"2026-12-30"},
  "https://www.vialala.com/en/blog/que-faire-a-trou-d-eau-douce": {"kind":"guide","state":"ok","read":"2026-12-30"},
- "https://www.worldbeachguide.com/mauritius/pointe-aux-sables.htm": {"kind":"guide","state":"ok","read":"2026-12-30"}
+ "https://www.worldbeachguide.com/mauritius/pointe-aux-sables.htm": {"kind":"guide","state":"ok","read":"2026-12-30"},
+ "https://prydeclub.com/prices/pryde-club-prices-en.pdf": {"kind":"added","state":"new","read":null},
+ "https://prydeclub.com/": {"kind":"business","state":"new","read":null}
 }
