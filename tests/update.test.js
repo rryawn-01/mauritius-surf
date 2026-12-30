@@ -34,7 +34,7 @@ test('a whole trip update: check, preview, apply, and back again', async () => {
   const code = await u.preview(); a.ok(out.some(s => /On the source page: yes/.test(s))); a.throws(() => u.apply('000000')); write([{ path: boards, new: 'Rs 700 for 1 hour' }]); a.throws(() => u.apply(code)); a.equal(files(), before);
   write([{ path: boards, new: 'Rs 600 for 1 hour' }]); u.apply(code); const js = () => { const p = path.join(root, 'data.js'); delete require.cache[p]; return require(p); }, n = s => +fs.readFileSync(path.join(root, 'sw.js'), 'utf8').match(/mu-surf-(\d+)/)[1];
   a.equal(js().shops[0].facts[0][1], 'Rs 600 for 1 hour'); a.deepEqual(js().update, { date: '10.02.2027', changes: [{ what: 'Tamarin Bay Surf School, boards', old, new: 'Rs 600 for 1 hour', source: url }] }); const v1 = n();
-  write([{ path: boards, confirm: true }]); await u.check('west', '2027-02-12'); a.equal(JSON.parse(fs.readFileSync(path.join(root, '.update/changes.json'))).length, 1);
+  await u.check('west', '2027-02-12'); write([{ path: boards, confirm: true }]); await u.check('west', '2027-02-12'); a.equal(JSON.parse(fs.readFileSync(path.join(root, '.update/changes.json'))).length, 1);
   a.equal((await u.check('west', '2027-02-12')).look.some(x => x.fact.includes('Boards')), false);
   u.rollback(); a.equal(files(), before); a.equal(js().shops[0].facts[0][1], old); a.equal(n(), v1 + 1); fs.rmSync(root, { recursive: true });
 });

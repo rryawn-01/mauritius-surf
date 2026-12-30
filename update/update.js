@@ -121,6 +121,7 @@ function updater({ root, read = readPage, osm = readOsm, today = new Date(Date.n
   }
   // Goes back to the version before the last apply. Running it again returns to the newer one.
   function rollback() {
+    if (!fs.existsSync(at('data', 'previous', 'places.json'))) throw Error('There is no previous version yet.');
     for (const n of NAMES) { const a = at('data', n + '.json'), b = at('data', 'previous', n + '.json'), x = fs.readFileSync(a), y = fs.readFileSync(b); fs.writeFileSync(a, y); fs.writeFileSync(b, x); }
     build(true); log('Back to the previous version.');
   }
