@@ -198,7 +198,14 @@ if (window.L) {
  new ResizeObserver(() => map.invalidateSize()).observe($('map'));
 }
 const drawBase = () => { $('base').innerHTML = (live ? '<option value="me">My location</option>' : '') + Object.entries(DATA.bases).map(([k, b]) => `<option value="${k}">${b.name}</option>`).join(''); $('base').value = live ? 'me' : base; };
-$('checked').textContent = DATA.checked;
+document.querySelectorAll('.checked').forEach(e => { e.textContent = DATA.checked; }); $('tideend').textContent = Object.keys(DATA.tides).at(-1).split('-').reverse().join('.');
+// What the last trip update changed. Nothing shows until there is a change.
+if (DATA.update) {
+  const end = t => esc(t) + (/[.!?…]$/.test(t) ? '' : '.');
+  const web = u => /^https?:/.test(u || '') ? ` <a href="${esc(u)}">Source</a>` : /^osm:/.test(u || '') ? ` <a href="https://www.openstreetmap.org/${esc(u.slice(4))}">Source</a>` : '';
+  $('changed').hidden = false; $('changedon').textContent = `Updated ${DATA.update.date}.`;
+  $('changes').innerHTML = DATA.update.changes.map(c => `<dt>${esc(c.what)}</dt><dd>${c.new === null ? 'Removed.' : end(c.new || 'No details')}${c.old ? ` Before: ${end(c.old)}` : ''}${web(c.source)}</dd>`).join('');
+} else $('changed').remove();
 $('nearby').innerHTML = DATA.nearby.map(a => `<article><h3>${a.name}</h3><dl>${a.places.map(([k, n, t, p], i) => `<dt>${i && a.places[i - 1][0] === k ? '' : k}</dt><dd>${p ? `<a href="${dirs({ at: p })}">${n}</a>` : `<b>${n}</b>`}${t ? ', ' + t.replace(/\+230 [\d ]+\d/, n => `<a href="tel:${n.replace(/ /g, '')}">${n}</a>`) : ''}</dd>`).join('')}</dl></article>`).join('');
 $('levels').innerHTML = Object.entries(DATA.levels).map(([k, l]) => `<label title="${l.name}"><input type="radio" name="level" value="${k}" aria-label="${k}, ${l.name}"><span>${k}</span></label>`).join('');
 function setLevel(n) {

@@ -4,7 +4,9 @@ Surf conditions in Mauritius, rated for five levels from absolute beginner to se
 
 The page loads live data in the browser on opening and when Refresh is pressed, and opens without a connection from the last saved copy. It needs no server, build step, or API key.
 
-- `data.js`: spots, shops, prices, driving times, and the limits for each level. Edit this file to make changes.
+- `data/`: spots, shops, prices, driving times, the limits for each level, and the source and date of each fact.
+- `data.js`: written from `data/`. Do not edit it.
+- `update/`: the trip update, run on request before a trip. See `update/README.md`.
 - `rules.js`: the rating rules.
 - `app.js`: data loading and display.
 - `tests/`: run with `node --test tests/*.test.js`.
