@@ -1,6 +1,6 @@
 # Trip update
 
-Run this before a trip. It re-reads the sources for one area, shows what changed, and changes the app only after approval. It never runs by itself. It needs Node 18 or later and `curl`.
+Run this before a trip. It re-reads the sources for one area, shows what changed, and changes the app only after approval. It never runs by itself. It needs Node 18 or later and `curl`, and `pdftotext` for price lists in PDF.
 
 1. `node update/update.js check east 2027-02-12 2027-02-15` compares the sources with the last reading. Areas: `north`, `east`, `south` (Le Morne, La Gaulette, Chamarel), `west` (Pointe aux Sables to La Preneuse), `centre`, or `all`. Join several with a comma. Nothing in `data/` changes.
 2. Work through the three lists: look first, read again, and check by hand. Page text is in `.update/pages/`. Put each result in `.update/changes.json`:

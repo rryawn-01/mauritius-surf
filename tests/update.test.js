@@ -8,6 +8,7 @@ test('page text leaves out scripts and tags', () => a.deepEqual(L.blocks('<p>Rs&
 test('finds amounts, times, phones, and reviews in other formats', () => {
   const yes = (v, k, t) => a.equal(L.onPage(v, k, t), true, `${v} in ${t}`), no = (v, k, t) => a.equal(L.onPage(v, k, t), false, `${v} not in ${t}`);
   yes("Rs 1'000 for 2 hours", 'price', 'Price: 1,000 Rs'); no("Rs 1'000", 'price', 'Rs 11,000'); no('Rs 500', 'price', 'Rs 5000'); yes('EUR 60 to 100', 'price', '€60.00 or €100'); no('EUR 60 to 100', 'price', '78 euros');
+  yes("Rs 4'600", 'price', 'Group lesson 4 600 Rs / 2 hours'); no('Rs 600', 'price', '4 600 Rs');
   yes('Daily 8h30-17h', 'hours', '08:30 - 5 pm'); yes('18h-22h', 'hours', 'Mon 6–10PM'); no('9h-17h', 'hours', '9 pm to 5 am'); no('17h', 'hours', '17:30'); no('8h', 'hours', '8 pm');
   yes('+230 5257 5050', 'contact', 'Tel 52 57 50 50'); yes('It’s a "great" beach!', 'review', "“It's a great beach” said Ann"); a.equal(L.onPage('Quiet beach', 'description', 'x'), null);
 });

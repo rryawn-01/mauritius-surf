@@ -26,7 +26,7 @@ const hash = s => crypto.createHash('sha1').update(s).digest('hex').slice(0, 10)
 
 // The checkable parts of a value: amounts, times, phone numbers, and the full words of a review.
 const squash = s => s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '');
-const plain = s => s.toLowerCase().replace(/(\d)[,'’](?=\d{3}(?!\d))/g, '$1');
+const plain = s => s.toLowerCase().replace(/(\d)[,'’](?=\d{3}(?!\d))/g, '$1').replace(/(?<!\d)(\d{1,3})\s(\d{3})(?=\s?(?:rs|mur|eur|€))/g, '$1$2').replace(/((?:rs|mur|eur|€)\s?\d{1,3})\s(\d{3})(?!\d)/g, '$1$2');
 function parts(value, kind) {
   const v = plain(String(value));
   if (kind === 'review') return [{ words: squash(v) }];

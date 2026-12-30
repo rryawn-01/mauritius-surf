@@ -1,13 +1,15 @@
 // The trip update. See update/README.md. Runs on request only, never by itself.
 const fs = require('fs'), path = require('path'), { execFile } = require('child_process'), L = require('./lib.js');
 const UA = 'Mozilla/5.0 (compatible; page-change-check/1.0)', wait = ms => new Promise(r => setTimeout(r, ms));
-const curl = (url, ...more) => new Promise(r => execFile('curl', ['-sSL', '-m', '15', '--compressed', '-A', UA, '-w', '\n@@%{http_code}', ...more, url], { maxBuffer: 5e7 }, (e, out = '') => { const i = out.lastIndexOf('\n@@'); r({ code: +out.slice(i + 3) || 0, body: out.slice(0, i) }); }));
+const curl = (url, ...more) => new Promise(r => execFile('curl', ['-sSL', '-m', '15', '--compressed', '-A', UA, '-w', '\n@@%{http_code}', ...more, url], { maxBuffer: 5e7, encoding: 'buffer' }, (e, out = Buffer.alloc(0)) => { const i = out.lastIndexOf('\n@@'); r({ code: +out.subarray(i + 3).toString() || 0, raw: out.subarray(0, i), body: out.subarray(0, i).toString() }); }));
+// PDF text needs pdftotext (poppler). Without it, the page counts as not readable.
+const pdf = raw => new Promise(r => { const p = execFile('pdftotext', ['-layout', '-', '-'], { maxBuffer: 5e7 }, (e, out) => r(e ? '' : out)); p.on('error', () => r('')); p.stdin.on('error', () => {}); p.stdin.end(raw); });
 async function readPage(url) {
   let r = await curl(url); if (!r.code || r.code >= 500) { await wait(1500); r = await curl(url); }
   if (r.code === 404 || r.code === 410) return { state: 'gone' };
   if (r.code >= 400 && r.code < 500) return { state: 'blocked' };
   if (r.code !== 200) return { state: 'failed' };
-  const blocks = L.blocks(r.body); return blocks.join('').length < 200 ? { state: 'empty' } : { state: 'ok', blocks };
+  const blocks = r.body.startsWith('%PDF') ? [...new Set((await pdf(r.raw)).split('\n').map(s => s.replace(/\s+/g, ' ').trim()).filter(Boolean))] : L.blocks(r.body); return blocks.join('').length < 200 ? { state: 'empty' } : { state: 'ok', blocks };
 }
 // Version number of each OpenStreetMap entry. It rises with every edit. null: removed from the map.
 async function readOsm(ids) {
@@ -86,7 +88,7 @@ function updater({ root, read = readPage, osm = readOsm, today = new Date(Date.n
     const { s, c, code } = readChanges(), d = load();
     for (const x of c) {
       const f = d.facts.find(f => L.id(f) === x.path.join(' / ')); if (!f) throw Error(`No fact record: ${x.path.join(' / ')}`);
-      const old = f.kind === 'tides' ? '' : L.get(d.places, x.path), src = x.source || f.source; if (!src) throw Error(`${L.id(f)}: give a source`);
+      const old = f.kind === 'tides' ? '' : L.get(d.places, x.path), src = x.source || (f.kind === 'link' && x.new) || f.source; if (!src) throw Error(`${L.id(f)}: give a source`);
       let seen = ''; if (/^https?:/.test(src) && typeof x.new === 'string' && f.kind !== 'link') { const p = await read(src); seen = p.state !== 'ok' ? 'page not readable by machine' : { true: 'yes', false: 'NO', null: 'nothing to compare' }[L.onPage(x.new, f.kind, p.blocks.join('\n'))]; }
       if (f.kind === 'link' && typeof x.new === 'string') { const p = await read(x.new); seen = p.state === 'ok' ? 'page opens' : `page is ${p.state}`; }
       log(`${L.label(d.places, x.path)}\n  Old:    ${old}\n  New:    ${x.confirm ? '(same, checked by hand)' : x.new === null ? '(removed)' : typeof x.new === 'object' ? '(new table)' : x.new}\n  Source: ${src}${seen ? `\n  On the source page: ${seen}` : ''}${x.why ? `\n  Why:    ${x.why}` : ''}`);
@@ -103,7 +105,7 @@ function updater({ root, read = readPage, osm = readOsm, today = new Date(Date.n
       f.source = src; f.as_of = s.today; delete f.on_page;
       if (x.confirm) { if (x.until) f.until = x.until; continue; }
       const old = f.kind === 'tides' ? null : L.get(d.places, x.path);
-      list.push({ what: name, old, new: typeof x.new === 'object' && x.new ? 'New table' : x.new, source: src });
+      list.push({ what: name, old, new: typeof x.new === 'object' && x.new ? 'New table' : x.new, source: f.kind === 'link' && x.new ? x.new : src });
       done.push([x, f]);
     }
     for (const [x, f] of done.filter(([x]) => x.new !== null)) {
